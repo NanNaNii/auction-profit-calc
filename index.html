@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>2026 부동산 경매 순수익·취득세·대출이자 계산기 | 경매 수익률·손익분기 매도가 모의계산</title>
+<meta name="description" content="감정가·낙찰가·예상 매도가만 넣으면 2026년 취득세(지방교육세·농어촌특별세 포함), 경락잔금대출 이자, 명도·수리·등기 비용, 매도 중개수수료까지 반영한 예상 세전 순수익과 실투자금 대비 수익률(ROI), 연환산 수익률, 손익분기 매도가를 바로 계산합니다. 낙찰가율 자동 계산과 양도소득세 유의사항까지 무료로 확인하세요.">
+<meta name="keywords" content="부동산 경매 계산기, 경매 순수익 계산기, 경매 수익률 계산, 경매 취득세 계산기, 취득세율 2026, 조정지역 2주택 8%, 3주택 12%, 농어촌특별세, 경락잔금대출 이자, 낙찰가율 계산, 손익분기 매도가, 경매 ROI, 부동산 경매 투자">
+<meta name="author" content="경매 수익 계산기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0e2440">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Google AdSense 사이트 소유 확인 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9350184726205705" crossorigin="anonymous"></script>
+
+<link rel="canonical" href="https://nannanii.github.io/auction-profit-calc/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="경매 수익 계산기">
+<meta property="og:title" content="2026 부동산 경매 순수익·취득세·대출이자 계산기">
+<meta property="og:description" content="낙찰가·예상 매도가를 넣고 취득세, 경락잔금대출 이자, 부대비용, 매도 중개수수료를 반영한 경매 세전 순수익·ROI·손익분기 매도가를 계산합니다.">
+<meta property="og:url" content="https://nannanii.github.io/auction-profit-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 부동산 경매 순수익·취득세·대출이자 계산기">
+<meta name="twitter:description" content="경매 취득세·대출이자·부대비용을 반영한 순수익과 수익률, 손익분기 매도가를 무료로 계산합니다.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2f57'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EA%B2%BD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- ============================================================
+     구조화 데이터 (검색 결과 리치 스니펫)
+     - WebApplication : 무료 부동산 경매 순수익·취득세·대출이자 계산기
+     - FAQPage        : 아래 본문의 자주 묻는 질문과 같은 내용
+     - BreadcrumbList
+     ============================================================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://nannanii.github.io/auction-profit-calc/#app",
+      "name": "2026 부동산 경매 순수익·취득세·대출이자 계산기",
+      "url": "https://nannanii.github.io/auction-profit-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "description": "감정가·낙찰가·예상 매도가와 취득세 구분, 경락잔금대출 조건, 부대비용을 입력하면 2026년 기준 취득세(지방교육세·농어촌특별세 포함), 대출이자, 매도 중개수수료를 반영한 예상 세전 순수익·실투자금 대비 수익률(ROI)·연환산 수익률·손익분기 매도가를 계산하는 무료 웹 계산기입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "낙찰가율(낙찰가 ÷ 감정가) 자동 계산",
+        "2026년 취득세율 계산 — 무주택·1주택 1~3%, 조정지역 2주택 8%, 3주택 이상·법인 12%, 비주거용 상가·토지 4.6%",
+        "지방교육세·농어촌특별세(전용 85㎡ 초과) 포함 세액 계산",
+        "경락잔금대출 LTV 비율 또는 대출금액 직접 입력 · 단리 이자 계산",
+        "명도비·이사비, 수리·인테리어비, 법무사·등기·채권할인 비용 반영",
+        "매도 중개수수료 상한요율 자동 계산 또는 직접 입력",
+        "필요 실투자금·총 비용 합계·세전 순수익·ROI·연환산 수익률·손익분기 매도가 계산",
+        "비용 구조 비교 차트와 상세 내역표"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nannanii.github.io/auction-profit-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "경매 낙찰 후 총비용에는 어떤 항목이 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "낙찰가, 취득세(지방교육세·농어촌특별세 포함), 경락잔금대출 이자, 명도비·이사비, 수리·인테리어비, 법무사·등기·채권할인 비용, 매도할 때 내는 중개수수료가 총비용에 포함됩니다. 양도소득세와 법인세는 계산에 포함하지 않은 세전 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 경매 취득세율은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무주택·1주택(비조정지역 2주택 포함)은 취득가액 6억 원 이하 1%, 6억 초과 9억 이하 (취득가액×2/3억−3)%, 9억 원 초과 3%입니다. 조정대상지역 2주택(비조정지역 3주택)은 8%, 조정대상지역 3주택 이상·비조정지역 4주택 이상·법인은 12% 중과이며, 비주거용 상가·토지는 4.6%입니다. 지방교육세와 농어촌특별세를 포함하면 85㎡ 이하 주택 기준 1.1~3.3%, 8.4%, 12.4%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "농어촌특별세는 언제 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택은 전용면적 85㎡(국민주택규모)를 초과할 때만 농어촌특별세가 붙습니다. 일반세율 구간은 0.2%, 8% 중과는 0.6%, 12% 중과는 1.0%입니다. 85㎡ 이하 주택은 농어촌특별세가 비과세이며, 비주거용 상가·토지는 면적과 관계없이 0.2%가 포함되어 합계 4.6%가 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경락잔금대출 이자는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 대출금액 × 연이자율 × 예상 보유기간(개월) ÷ 12로 단리 이자를 계산합니다. 대출금액은 낙찰가 × LTV 비율로 자동 계산하거나 직접 입력할 수 있으며, 보유기간 동안 원금을 갚지 않고 매도 시 일시상환한다고 가정합니다. 실제 금리와 인출 시점, 중도상환수수료는 은행 조건에 따라 달라질 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "낙찰가율은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "낙찰가율은 낙찰가 ÷ 감정가 × 100으로 계산합니다. 예를 들어 감정가 3억 8,000만 원인 물건을 3억 원에 낙찰받으면 낙찰가율은 78.9%입니다. 이 계산기는 낙찰가와 감정가를 입력하는 즉시 낙찰가율을 소수점 첫째 자리까지 표시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "매도 중개수수료 상한요율은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택 매매 중개보수 상한요율은 거래금액 5천만 원 미만 0.6%(한도 25만 원), 5천만~2억 원 0.5%(한도 80만 원), 2억~9억 원 0.4%, 9억~12억 원 0.5%, 12억~15억 원 0.6%, 15억 원 이상 0.7%입니다. 주택 외 중개대상물은 0.9% 이내에서 협의하며, 중개보수에는 부가가치세가 별도입니다. 계산기에서 직접 입력으로 바꿀 수도 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "양도소득세는 계산에 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "포함되지 않습니다. 이 계산기의 순수익은 양도소득세·법인세 전(세전) 금액입니다. 양도소득세율은 주택·조합원입주권은 보유기간 1년 미만 70%, 1~2년 60%, 2년 이상 기본세율(6~45%)이고, 토지·상가 등 기타 부동산은 1년 미만 50%, 1~2년 40%, 2년 이상 기본세율입니다. 여기에 지방소득세 10%가 별도로 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 매도가는 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "낙찰가, 취득세, 대출이자, 부대비용, 매도 중개수수료를 모두 회수하는 세전 매도가입니다. 중개수수료를 상한요율 자동 계산으로 두면 매도가 구간에 따라 요율이 달라지므로, 그 요율까지 함께 반영해 이익이 0원이 되는 최소 매도가를 계산합니다. 실제 매도가는 시세·협의에 따라 달라질 수 있습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://nannanii.github.io/auction-profit-calc/" },
+        { "@type": "ListItem", "position": 2, "name": "2026 부동산 경매 순수익·취득세·대출이자 계산기", "item": "https://nannanii.github.io/auction-profit-calc/#calc" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">경</span>
+      <span class="brand-name">경매 수익 계산기<small>2026 경매 순수익·취득세·대출이자 · 무료</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc">순수익 계산</a>
+      <a href="#structure">비용 구조</a>
+      <a href="#guide">계산 원리</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="about.html">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- ── 히어로 ─────────────────────────────────────────── -->
+    <section class="hero">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2026년 현행 지방세법·소득세법 기준 · 무료 모의계산</p>
+      <h1>2026 부동산 경매 순수익·취득세·대출이자 계산기</h1>
+      <p class="lead">
+        감정가·낙찰가·예상 매도가만 넣으면 <strong>낙찰가율</strong>을 자동으로 계산하고,
+        <strong>취득세(지방교육세·농어촌특별세 포함)</strong>, <strong>경락잔금대출 이자</strong>,
+        명도·수리·등기 비용, <strong>매도 중개수수료</strong>까지 반영한
+        <strong>예상 세전 순수익</strong>과 실투자금 대비 수익률(ROI), 연환산 수익률, 손익분기 매도가를 보여 줍니다.
+        처음이라면 아래 샘플 버튼으로 바로 체험해 보세요.
+      </p>
+      <div class="hero-meta">
+        <span class="chip"><strong>취득세</strong> 1~3% · 8% · 12% · 4.6%</span>
+        <span class="chip"><strong>낙찰가율</strong> 자동 계산</span>
+        <span class="chip"><strong>대출이자</strong> LTV·금리·보유기간</span>
+        <span class="chip"><strong>중개수수료</strong> 상한요율 자동</span>
+        <span class="chip"><strong>서버 전송</strong> 없음</span>
+      </div>
+    </section>
+
+    <!-- [광고 슬롯 ①] 상단 가로형 (리더보드·반응형)
+         애드센스 승인 후 아래 주석을 지우고 ins 태그를 넣으면 됩니다.
+         <ins class="adsbygoogle" style="display:block"
+              data-ad-client="ca-pub-9350184726205705"
+              data-ad-slot="0000000000"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+    <div class="ad-slot" aria-hidden="true">광고 영역 · 상단</div>
+
+    <!-- ── 계산기 ──────────────────────────────────────────── -->
+    <div id="calc">
+      <div class="layout-2">
+
+        <!-- 입력 -->
+        <div class="card">
+          <div class="card-head">
+            <h3>경매 물건 조건 입력</h3>
+            <p>금액은 원 단위로 입력하세요. 숫자를 바꾸면 결과가 바로 바뀝니다. 모르는 항목은 샘플로 먼저 체험해 볼 수 있습니다.</p>
+          </div>
+
+          <div class="sample-grid">
+            <button type="button" class="btn btn--sample" id="f-sample-villa">
+              <span class="btn--sample-ico" aria-hidden="true">🏠</span>
+              <span class="btn--sample-text">
+                소액 빌라 8천만 원 샘플
+                <small>감정가 1억 · 낙찰가 8천만 · 매도 1억 1천 · LTV 70% · 8개월</small>
+              </span>
+            </button>
+            <button type="button" class="btn btn--sample" id="f-sample-apt">
+              <span class="btn--sample-ico" aria-hidden="true">🏢</span>
+              <span class="btn--sample-text">
+                대구 아파트 3억 원 샘플
+                <small>감정가 3.8억 · 낙찰가 3억 · 매도 3.55억 · LTV 60% · 12개월 · 85㎡ 초과</small>
+              </span>
+            </button>
+          </div>
+
+          <p class="callout callout--info" id="f-sample-status" hidden>
+            <span class="ico" aria-hidden="true">✓</span>
+            <span id="f-sample-status-text"></span>
+          </p>
+
+          <h4 class="form-sub">1. 감정가·낙찰가·예상 매도가</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-appraisal">감정가</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-appraisal" inputmode="numeric" min="0" step="1000000" placeholder="예: 380000000" value="">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">법원 감정평가액. 낙찰가율(낙찰가 ÷ 감정가) 계산에 사용합니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="f-bid">낙찰가</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-bid" inputmode="numeric" min="0" step="1000000" placeholder="예: 300000000" value="">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">낙찰받을 금액. 취득세 과세표준과 대출금(낙찰가 × LTV)의 기준이 됩니다.</span>
+            </div>
+
+            <div class="field field--full">
+              <label for="f-sale">예상 매도가</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-sale" inputmode="numeric" min="0" step="1000000" placeholder="예: 355000000" value="">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">보유 후 매도·처분할 때의 예상 가격. 여기서 총비용을 뺀 금액이 세전 순수익입니다.</span>
+            </div>
+          </div>
+
+          <p class="ratio-readout">낙찰가율 <strong id="f-bid-ratio">—</strong> <span class="ratio-readout-sub">(낙찰가 ÷ 감정가 × 100)</span></p>
+
+          <h4 class="form-sub">2. 취득세 구분 (2026년 현행)</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-house-type">주택 수 구분</label>
+              <select class="select" id="f-house-type">
+                <option value="free" selected>무주택·1주택 — 1~3%</option>
+                <option value="two">조정지역 2주택 — 8%</option>
+                <option value="heavy">3주택 이상·법인 — 12%</option>
+                <option value="commercial">비주거 상가·토지 — 4.6%</option>
+              </select>
+              <span class="hint">이번에 취득한 주택을 포함한 주택 수 기준입니다. 무주택·1주택에는 비조정지역 2주택이, 조정지역 2주택에는 비조정지역 3주택이 포함됩니다.</span>
+            </div>
+
+            <div class="field" id="field-area">
+              <label class="check" for="f-area-over">
+                <input type="checkbox" id="f-area-over">
+                <span>전용면적 85㎡ 초과 (국민주택규모 초과)
+                  <small>주택은 전용 85㎡ 초과일 때만 농어촌특별세가 붙습니다(일반 0.2% · 8% 중과 0.6% · 12% 중과 1.0%). 85㎡ 이하는 농특세 비과세입니다.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <h4 class="form-sub">3. 경락잔금대출·보유기간</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-loan-mode">대출 입력 방식</label>
+              <select class="select" id="f-loan-mode">
+                <option value="ltv" selected>LTV 비율(%)로 계산</option>
+                <option value="amount">대출금액 직접 입력(원)</option>
+              </select>
+              <span class="hint">대출 없이 자기자금으로만 낙찰받는다면 LTV를 0으로 입력하세요.</span>
+            </div>
+
+            <div class="field" id="field-ltv">
+              <label for="f-ltv">경락잔금대출 비율 (LTV)</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-ltv" inputmode="decimal" min="0" max="100" step="1" value="60">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">대출금액 = 낙찰가 × LTV%. 경락잔금대출은 보통 낙찰가의 60~80% 범위에서 취급됩니다.</span>
+            </div>
+
+            <div class="field" id="field-loan-amount" hidden>
+              <label for="f-loan-amount">경락잔금대출 금액</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-loan-amount" inputmode="numeric" min="0" step="1000000" placeholder="예: 180000000" value="">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">실제로 승인받은 대출금액을 직접 입력합니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="f-rate">연 이자율</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-rate" inputmode="decimal" min="0" max="30" step="0.1" value="5">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">경락잔금대출 금리(연). 보유기간 동안 같은 금리로 단리 이자를 계산합니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="f-months">예상 보유기간</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-months" inputmode="numeric" min="0" max="120" step="1" value="12">
+                <span class="unit">개월</span>
+              </div>
+              <span class="hint">낙찰대금 납부부터 매도 완료까지의 기간. 연환산 수익률과 대출이자 계산에 사용합니다.</span>
+            </div>
+          </div>
+
+          <p class="ratio-readout">대출금액 <strong id="f-loan-preview">—</strong></p>
+
+          <h4 class="form-sub">4. 초기 부대비용</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-evict">명도비·이사비</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-evict" inputmode="numeric" min="0" step="100000" placeholder="예: 4000000" value="">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">점유자 협의 비용, 강제집행·이사비, 관리비 정산 등. 비어 있으면 0원으로 계산합니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="f-repair">수리·인테리어비</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-repair" inputmode="numeric" min="0" step="100000" placeholder="예: 18000000" value="">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">매도 전 도배·장판·설비·부분 보수 등. 매도가에 영향을 주는 수리 비용입니다.</span>
+            </div>
+
+            <div class="field field--full">
+              <label for="f-legal">법무사·등기·채권할인 비용</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-legal" inputmode="numeric" min="0" step="100000" placeholder="예: 6500000" value="">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">소유권 이전 등기·법무사 보수, 배당 시 채권자가 요구하는 채권할인(매각차손) 등 실제 견적을 합산해 입력하세요.</span>
+            </div>
+          </div>
+
+          <h4 class="form-sub">5. 매도 중개수수료</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-fee-mode">중개수수료 계산</label>
+              <select class="select" id="f-fee-mode">
+                <option value="auto" selected>상한요율 자동 계산</option>
+                <option value="direct">직접 입력</option>
+              </select>
+              <span class="hint">주택 매매 상한요율(0.4~0.7%)을 예상 매도가에 적용합니다. 중개보수는 부가가치세 별도입니다.</span>
+            </div>
+
+            <div class="field" id="field-fee-direct" hidden>
+              <label for="f-fee-direct">중개수수료 직접 입력</label>
+              <div class="input-suffix">
+                <input class="input" type="number" id="f-fee-direct" inputmode="numeric" min="0" step="100000" placeholder="예: 1400000" value="">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">협의한 중개보수나 부가가치세 포함 금액을 그대로 입력하세요.</span>
+            </div>
+
+            <div class="field field--full" id="field-fee-auto">
+              <p class="fee-preview" id="f-fee-auto">예상 매도가를 입력하면 상한요율로 자동 계산됩니다.</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn--ghost" id="f-reset">초기화</button>
+          </div>
+        </div>
+
+        <!-- 결과 -->
+        <div>
+          <div class="result">
+            <div class="result-label">
+              <span id="r-total-label">예상 세전 순수익</span>
+              <span class="badge badge--unknown" id="r-badge">조건 입력</span>
+            </div>
+            <div class="result-value"><span id="r-total">—</span><small id="r-total-unit"></small></div>
+            <p class="result-sub" id="r-summary">감정가·낙찰가·예상 매도가를 입력하면 취득세, 경락잔금대출 이자, 부대비용, 매도 중개수수료를 반영한 예상 세전 순수익과 수익률을 계산합니다. 처음이면 위의 샘플 버튼을 눌러 보세요.</p>
+            <dl class="result-grid">
+              <div>
+                <dt>필요 실투자금</dt>
+                <dd id="r-invest">—</dd>
+              </div>
+              <div>
+                <dt>총 비용 합계</dt>
+                <dd id="r-cost-total">—</dd>
+              </div>
+              <div>
+                <dt>실투자금 대비 수익률 (ROI)</dt>
+                <dd id="r-roi">—</dd>
+              </div>
+              <div>
+                <dt>연환산 수익률</dt>
+                <dd id="r-annual">—</dd>
+              </div>
+              <div>
+                <dt>손익분기 매도가 (세전)</dt>
+                <dd id="r-breakeven">—</dd>
+              </div>
+              <div>
+                <dt>낙찰가율 (낙찰가 ÷ 감정가)</dt>
+                <dd id="r-bid-ratio2">—</dd>
+              </div>
+            </dl>
+            <p class="result-sub" style="margin-top:14px;font-size:.78rem;opacity:.85">
+              ※ 양도소득세·법인세를 포함하지 않은 <strong>세전</strong> 모의 계산 결과입니다. 실제 세액과 비용은 개별 사정에 따라 달라질 수 있습니다.
+            </p>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="card-head">
+              <h3>계산 기준 한눈에 보기</h3>
+              <p>입력한 주택 수 구분과 면적, 대출 조건에 적용된 기준입니다.</p>
+            </div>
+            <p class="callout callout--info" id="tax-note" hidden>
+              <span class="ico" aria-hidden="true">i</span>
+              <span id="tax-note-text"></span>
+            </p>
+            <ul class="detail-list">
+              <li>
+                <strong>필요 실투자금</strong>
+                낙찰가 − 경락잔금대출 + 취득세 + 초기 부대비용(명도·수리·등기). 낙찰대금과 취득세를 실제로 내야 하는 내 돈입니다.
+              </li>
+              <li>
+                <strong>수익률(ROI) · 연환산 수익률</strong>
+                ROI = 예상 세전 순수익 ÷ 필요 실투자금 × 100. 연환산 수익률 = ROI × 12 ÷ 예상 보유기간(개월)로 단순 환산합니다.
+              </li>
+              <li>
+                <strong>손익분기 매도가</strong>
+                낙찰가·취득세·대출이자·부대비용·매도 중개수수료를 모두 회수하는 최소 매도가(세전)입니다.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- ── 비용 구조 ─────────────────────────────────────── -->
+      <div class="card" id="structure" style="margin-top:16px">
+        <div class="card-head">
+          <h3>비용 구조 한눈에 보기</h3>
+          <p>낙찰가 · 취득세·등기 · 금융·유지비 · 수리·명도 · 세전 순수익을 비교한 막대와 상세 내역입니다. 예상 매도가가 이 항목들의 합계와 같아집니다.</p>
+        </div>
+
+        <div class="bar-chart" id="cost-bars" role="img" aria-label="비용 구조 비교 막대 차트">
+          <div class="bar-row" id="bar-bid-row">
+            <div class="bar-head"><span>낙찰가</span><span class="bar-amt" id="bar-bid-amt">—</span></div>
+            <div class="bar-track"><div class="bar-fill bar-fill--bid" id="bar-bid"></div></div>
+          </div>
+          <div class="bar-row" id="bar-tax-row">
+            <div class="bar-head"><span>취득세·등기 <small class="bar-sub">취득세 + 법무사·등기·채권할인</small></span><span class="bar-amt" id="bar-tax-amt">—</span></div>
+            <div class="bar-track"><div class="bar-fill bar-fill--tax" id="bar-tax"></div></div>
+          </div>
+          <div class="bar-row" id="bar-finance-row">
+            <div class="bar-head"><span>금융·유지비 <small class="bar-sub">대출이자 + 매도 중개수수료</small></span><span class="bar-amt" id="bar-finance-amt">—</span></div>
+            <div class="bar-track"><div class="bar-fill bar-fill--finance" id="bar-finance"></div></div>
+          </div>
+          <div class="bar-row" id="bar-work-row">
+            <div class="bar-head"><span>수리·명도 <small class="bar-sub">명도비·이사비 + 수리·인테리어</small></span><span class="bar-amt" id="bar-work-amt">—</span></div>
+            <div class="bar-track"><div class="bar-fill bar-fill--work" id="bar-work"></div></div>
+          </div>
+          <div class="bar-row" id="bar-profit-row">
+            <div class="bar-head"><span>세전 순수익 <small class="bar-sub">예상 매도가 − 총비용</small></span><span class="bar-amt" id="bar-profit-amt">—</span></div>
+            <div class="bar-track"><div class="bar-fill bar-fill--profit" id="bar-profit"></div></div>
+          </div>
+        </div>
+
+        <p class="bar-caption">막대 길이는 다섯 항목 중 가장 큰 금액을 100%로 놓고 비교한 것입니다. 손실이면 순수익 막대가 붉게 표시됩니다.</p>
+
+        <div class="table-wrap">
+          <table class="data-table breakdown-table">
+            <caption>비용·수익 상세 내역 (세전 기준)</caption>
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">금액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">낙찰가</th>
+                <td class="num" id="bd-bid">—</td>
+              </tr>
+              <tr>
+                <th scope="row">취득세 <span class="row-note" id="bd-tax-note">주택 수 구분과 낙찰가를 입력하면 계산됩니다.</span></th>
+                <td class="num" id="bd-tax">—</td>
+              </tr>
+              <tr>
+                <th scope="row">경락잔금대출 이자 <span class="row-note" id="bd-loan-note">대출 조건을 입력하면 계산됩니다.</span></th>
+                <td class="num" id="bd-interest">—</td>
+              </tr>
+              <tr>
+                <th scope="row">명도비·이사비</th>
+                <td class="num" id="bd-evict">—</td>
+              </tr>
+              <tr>
+                <th scope="row">수리·인테리어비</th>
+                <td class="num" id="bd-repair">—</td>
+              </tr>
+              <tr>
+                <th scope="row">법무사·등기·채권할인</th>
+                <td class="num" id="bd-legal">—</td>
+              </tr>
+              <tr>
+                <th scope="row">매도 중개수수료 <span class="row-note" id="bd-fee-note">예상 매도가를 입력하면 계산됩니다.</span></th>
+                <td class="num" id="bd-fee">—</td>
+              </tr>
+              <tr class="total">
+                <th scope="row">총 비용 합계</th>
+                <td class="num" id="bd-total">—</td>
+              </tr>
+              <tr class="subtotal">
+                <th scope="row">예상 매도가</th>
+                <td class="num" id="bd-sale">—</td>
+              </tr>
+              <tr class="total">
+                <th scope="row">예상 세전 순수익</th>
+                <td class="num" id="bd-profit">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="callout" style="margin-top:18px">
+          <span class="ico" aria-hidden="true">!</span>
+          <span><strong>양도소득세 유의사항 —</strong> 이 계산기의 순수익은 <strong>양도소득세·법인세를 포함하지 않은 세전 금액</strong>입니다.
+          양도소득세율은 <strong>주택·조합원입주권은 보유기간 1년 미만 70%, 1~2년 60%, 2년 이상 기본세율(6~45%)</strong>,
+          <strong>토지·상가 등 기타 부동산은 1년 미만 50%, 1~2년 40%, 2년 이상 기본세율(6~45%)</strong>이 적용되며
+          여기에 지방소득세 10%가 별도로 붙습니다. 장기보유특별공제·필요경비·1세대 1주택 비과세·다주택 중과 등은 개별 사정에 따라 달라지므로
+          실제 양도 전에는 세무사 또는 국세청 상담으로 확인하세요.</span>
+        </p>
+      </div>
+
+      <!-- [광고 슬롯 ②] 본문 중간 -->
+      <div class="ad-slot ad-slot--inline" aria-hidden="true">광고 영역 · 본문 중간</div>
+
+      <!-- ── 본문 안내(애드센스 대비 콘텐츠) ─────────────────── -->
+      <article class="article" id="guide">
+        <h2>2026년 부동산 경매, 순수익은 이렇게 계산합니다</h2>
+        <p>
+          경매 투자의 수익은 <strong>낙찰가만 낮으면 되는 것이 아닙니다.</strong> 낙찰가에 붙는 취득세와 지방교육세·농어촌특별세,
+          경락잔금대출을 쓰는 동안 나가는 이자, 명도·수리·등기 비용, 매도할 때 내는 중개수수료까지 모두 더한 뒤
+          예상 매도가에서 빼야 실제 손에 남는 순수익이 보입니다. 특히 <strong>세전 순수익</strong>과
+          <strong>실투자금 대비 수익률(ROI)</strong>을 나눠 보면 같은 1,000만 원 이익이라도 내 돈이 얼마나 들어갔는지에 따라
+          투자 매력이 크게 달라진다는 점을 알 수 있습니다.
+        </p>
+
+        <h3>① 경매 순수익·실투자금 계산 공식</h3>
+        <div class="formula">
+          <code>예상 세전 순수익 = 예상 매도가 − (낙찰가 + 취득세 + 대출이자 + 명도·수리·등기 + 매도 중개수수료)</code><br>
+          <code>필요 실투자금 = 낙찰가 − 경락잔금대출 + 취득세 + 초기 부대비용</code><br>
+          <code>ROI(%) = 예상 세전 순수익 ÷ 필요 실투자금 × 100 &nbsp;·&nbsp; 연환산 수익률(%) = ROI × 12 ÷ 보유개월</code>
+        </div>
+        <ul>
+          <li><strong>낙찰가율(낙찰가 ÷ 감정가 × 100)</strong> — 감정가 대비 얼마에 낙찰받았는지 보여 주는 지표입니다. 예: 감정가 3억 8,000만 원, 낙찰가 3억 원 → 78.9%.</li>
+          <li><strong>취득세</strong> — 낙찰가(사실상의 취득가격)를 과세표준으로 주택 수·조정대상지역·전용면적에 따라 달라집니다. 취득세 본세에 지방교육세와 농어촌특별세가 함께 붙습니다.</li>
+          <li><strong>대출이자</strong> — 경락잔금대출은 대출금액 × 연이자율 × 보유개월 ÷ 12의 단리로 계산합니다. 보유기간 동안 원금은 그대로 두고 매도 시 일시상환한다고 가정합니다.</li>
+          <li><strong>초기 부대비용</strong> — 명도비·이사비, 수리·인테리어비, 법무사·등기·채권할인 비용을 합한 금액입니다. 모두 실투자금에 들어갑니다.</li>
+          <li><strong>매도 중개수수료</strong> — 예상 매도가에 주택 매매 상한요율을 적용해 자동 계산하거나 직접 입력할 수 있습니다. 중개보수에는 부가가치세가 별도입니다.</li>
+          <li><strong>손익분기 매도가</strong> — 낙찰가·취득세·대출이자·부대비용·매도 중개수수료를 모두 회수하는 최소 매도가(세전)입니다. 매도가가 이보다 낮으면 손실입니다.</li>
+        </ul>
+
+        <h3>② 2026년 취득세율 — 지방교육세·농어촌특별세 포함</h3>
+        <p>
+          주택 취득세율은 2026년 12월 현행 지방세법 제11조·제13조의2를 기준으로 합니다. 6억 원 초과 9억 원 이하 구간은
+          고정 세율이 아니라 <strong>(취득가액[억 원] × 2/3 − 3)%</strong> 산식으로 1%에서 3%까지 연속적으로 올라갑니다
+          (7억 원 1.6667%, 7억 5,000만 원 2%, 8억 원 2.3333%, 8억 5,000만 원 2.6667%, 소수점 다섯째 자리 반올림).
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>2026년 부동산 유상취득 세율표 (지방교육세·농어촌특별세 포함)</caption>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">취득세</th>
+                <th scope="col">지방교육세</th>
+                <th scope="col">농어촌특별세<br>(전용 85㎡ 초과)</th>
+                <th scope="col">합계 (85㎡ 이하)</th>
+                <th scope="col">합계 (85㎡ 초과)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">무주택·1주택 (비조정 2주택) — 6억 원 이하</th>
+                <td>1%</td>
+                <td>0.1%</td>
+                <td>0.2%</td>
+                <td>1.1%</td>
+                <td>1.3%</td>
+              </tr>
+              <tr>
+                <th scope="row">무주택·1주택 (비조정 2주택) — 6억 초과~9억 이하</th>
+                <td>(취득가×2/3억−3)%</td>
+                <td>취득세율의 1/10</td>
+                <td>0.2%</td>
+                <td>1.1~3.3%</td>
+                <td>1.3~3.5%</td>
+              </tr>
+              <tr>
+                <th scope="row">무주택·1주택 (비조정 2주택) — 9억 원 초과</th>
+                <td>3%</td>
+                <td>0.3%</td>
+                <td>0.2%</td>
+                <td>3.3%</td>
+                <td>3.5%</td>
+              </tr>
+              <tr>
+                <th scope="row">조정지역 2주택 · 비조정지역 3주택</th>
+                <td>8%</td>
+                <td>0.4%</td>
+                <td>0.6%</td>
+                <td>8.4%</td>
+                <td>9.0%</td>
+              </tr>
+              <tr>
+                <th scope="row">조정지역 3주택 이상 · 비조정 4주택 이상 · 법인</th>
+                <td>12%</td>
+                <td>0.4%</td>
+                <td>1.0%</td>
+                <td>12.4%</td>
+                <td>13.4%</td>
+              </tr>
+              <tr>
+                <th scope="row">비주거용 상가·토지 등 (유상취득)</th>
+                <td>4%</td>
+                <td>0.4%</td>
+                <td>0.2% (항상 포함)</td>
+                <td>4.6%</td>
+                <td>4.6%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>농어촌특별세</strong>는 주택의 경우 전용면적 85㎡(국민주택규모)를 <strong>초과할 때만</strong> 붙습니다. 85㎡ 이하 주택은 비과세입니다.</li>
+          <li>2022년 정부가 발표한 다주택 취득세 완화안(조정지역 2주택 8%→1~3%, 3주택 12%→6%)은 국회를 통과하지 않아, 2026년 현행법도 <strong>8%·12% 중과가 그대로 적용</strong>됩니다.</li>
+          <li>일시적 2주택, 지방세법 시행령상 중과 제외 주택, 생애최초·출산·양육 감면 등은 이 계산기에 반영하지 않았습니다. 해당되면 관할 시·군·구 세무부서에서 확인하세요.</li>
+          <li>세목별로 <strong>10원 미만은 절사</strong>하며, 실제 고지액은 지자체 단수처리에 따라 원 단위가 다를 수 있습니다.</li>
+          <li>조정대상지역 지정 현황은 수시로 바뀝니다. 취득 시점에 해당 지역이 조정대상지역인지 꼭 확인하세요.</li>
+        </ul>
+
+        <h3>③ 경락잔금대출 이자 계산</h3>
+        <p>
+          경락잔금대출은 낙찰대금 잔금 납부일에 맞춰 실행되는 단기 대출로, 보통 <strong>낙찰가의 60~80%</strong> 범위에서 취급됩니다.
+          이 계산기는 <strong>대출금액 = 낙찰가 × LTV%</strong>로 자동 계산하거나 승인받은 대출금액을 직접 입력할 수 있고,
+          이자는 <strong>대출금액 × 연이자율 × 보유기간(개월) ÷ 12</strong>의 단리로 계산합니다.
+        </p>
+        <div class="formula">
+          <code>대출이자 = 대출금액 × 연이자율(%) ÷ 100 × 예상 보유기간(개월) ÷ 12</code>
+        </div>
+        <ul>
+          <li>보유기간 동안 원금을 갚지 않고(이자만 납부) 매도할 때 일시상환한다고 가정합니다. 중도상환수수료·인지세·근저당 설정비용은 포함하지 않았습니다.</li>
+          <li>실제 금리는 은행별 우대금리와 기준금리 변동에 따라 달라집니다. 대출 실행일이 늦어지면 그만큼 이자 부담이 줄어듭니다.</li>
+          <li>LTV를 0으로 입력하면 대출 없이 자기자금만으로 낙찰받는 경우를 계산합니다. 이때 필요 실투자금 = 낙찰가 + 취득세 + 초기 부대비용입니다.</li>
+        </ul>
+
+        <h3>④ 매도 중개수수료 상한요율</h3>
+        <p>
+          주택 매매 중개보수는 거래금액 구간별 <strong>상한요율 이내</strong>에서 중개의뢰인과 공인중개사가 협의해 정합니다.
+          이 계산기의 자동 모드는 예상 매도가에 해당 구간의 상한요율을 그대로 적용합니다.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>주택 매매 중개보수 상한요율 (공인중개사법 시행규칙 별표 1)</caption>
+            <thead>
+              <tr>
+                <th scope="col">거래금액 (매매·교환)</th>
+                <th scope="col">상한요율</th>
+                <th scope="col">한도액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">5천만 원 미만</th><td>0.6%</td><td>25만 원</td></tr>
+              <tr><th scope="row">5천만 원 이상 ~ 2억 원 미만</th><td>0.5%</td><td>80만 원</td></tr>
+              <tr><th scope="row">2억 원 이상 ~ 9억 원 미만</th><td>0.4%</td><td>없음</td></tr>
+              <tr><th scope="row">9억 원 이상 ~ 12억 원 미만</th><td>0.5%</td><td>없음</td></tr>
+              <tr><th scope="row">12억 원 이상 ~ 15억 원 미만</th><td>0.6%</td><td>없음</td></tr>
+              <tr><th scope="row">15억 원 이상</th><td>0.7%</td><td>없음</td></tr>
+              <tr><th scope="row">주택 외 중개대상물 (상가·토지 등)</th><td>0.9% 이내 협의</td><td>없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>중개보수에는 <strong>부가가치세가 별도</strong>입니다. 계산 결과는 부가세를 포함하지 않은 상한요율 금액이므로, 직접 입력 모드에서 부가세 포함 금액을 넣을 수도 있습니다.</li>
+          <li>실제 중개보수는 상한요율보다 낮게 협의하는 경우가 많습니다. 계약 전에 요율을 확인하고 직접 입력으로 바꿔 보세요.</li>
+        </ul>
+
+        <h3>⑤ 양도소득세 유의사항 — 이 계산기는 세전 기준입니다</h3>
+        <p>
+          경매로 취득해 매도하면 차익에 <strong>양도소득세</strong>가 붙습니다. 이 계산기의 순수익·ROI·손익분기 매도가는
+          모두 <strong>양도소득세와 법인세를 차감하기 전(세전)</strong> 금액이므로, 실제 손에 남는 금액은 아래 세율을 감안해 다시 계산해야 합니다.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>보유기간별 양도소득세율 (소득세법 제104조, 2026년 현행)</caption>
+            <thead>
+              <tr>
+                <th scope="col">보유기간</th>
+                <th scope="col">주택 · 조합원입주권</th>
+                <th scope="col">토지 · 상가 등 기타 부동산</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1년 미만</th><td>70%</td><td>50%</td></tr>
+              <tr><th scope="row">1년 이상 ~ 2년 미만</th><td>60%</td><td>40%</td></tr>
+              <tr><th scope="row">2년 이상</th><td>기본세율 (6~45%)</td><td>기본세율 (6~45%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>기본세율(누진)</strong> — 과세표준 1,400만 원 이하 6%, 5,000만 원 이하 15%, 8,800만 원 이하 24%, 1.5억 원 이하 35%, 3억 원 이하 38%, 5억 원 이하 40%, 10억 원 이하 42%, 10억 원 초과 45%입니다.</li>
+          <li><strong>지방소득세 10% 별도</strong> — 양도소득세의 10%가 지방소득세로 추가되어, 단기 보유 주택(1년 미만)의 실효세율은 최대 77%까지 올라갑니다.</li>
+          <li><strong>장기보유특별공제</strong> — 주택은 2년 이상 보유 시 보유기간·거주기간에 따라 공제되며(최대 80%), 토지·상가 등은 보유기간에 따라 최대 30%까지 공제됩니다. 단기 보유(2년 미만)에는 적용되지 않습니다.</li>
+          <li><strong>필요경비</strong> — 취득세, 법무사·등기비, 중개수수료, 수리비(자본적 지출) 등은 양도차익 계산 시 필요경비로 반영될 수 있습니다. 증빙을 챙겨 두세요.</li>
+          <li><strong>1세대 1주택 비과세·다주택 중과</strong> — 보유·거주 요건과 양도 시점의 세법 개정에 따라 달라집니다. 매도 전에 반드시 세무사·국세청 상담으로 확인하세요.</li>
+          <li>법인이 취득한 주택(12% 취득세 중과 대상)은 양도 시 법인세가 적용됩니다. 이 계산기는 법인세를 반영하지 않았습니다.</li>
+        </ul>
+
+        <h3>⑥ 샘플로 풀어 보는 계산</h3>
+        <p>
+          위의 샘플 버튼을 누르면 아래와 같은 값이 계산됩니다(가상의 예시, 2026년 현행 세율 기준).
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>샘플 계산 결과 (세전 기준)</caption>
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">소액 빌라 8천만 원 샘플</th>
+                <th scope="col">대구 아파트 3억 원 샘플</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">감정가 / 낙찰가 (낙찰가율)</th><td>1억 / 8,000만 원 (80.0%)</td><td>3억 8,000만 / 3억 원 (78.9%)</td></tr>
+              <tr><th scope="row">예상 매도가</th><td>1억 1,000만 원</td><td>3억 5,500만 원</td></tr>
+              <tr><th scope="row">취득세 (합계 세율)</th><td>880,000원 (1.1%)</td><td>3,900,000원 (1.3%, 85㎡ 초과)</td></tr>
+              <tr><th scope="row">경락잔금대출</th><td>56,000,000원 (LTV 70%)</td><td>180,000,000원 (LTV 60%)</td></tr>
+              <tr><th scope="row">대출이자 (연 5%)</th><td>1,866,666원 (8개월)</td><td>9,000,000원 (12개월)</td></tr>
+              <tr><th scope="row">초기 부대비용</th><td>15,500,000원</td><td>29,500,000원</td></tr>
+              <tr><th scope="row">매도 중개수수료</th><td>550,000원 (0.5%)</td><td>1,420,000원 (0.4%)</td></tr>
+              <tr class="total"><th scope="row">총 비용 합계</th><td>98,796,666원</td><td>343,820,000원</td></tr>
+              <tr><th scope="row">필요 실투자금</th><td>40,380,000원</td><td>153,400,000원</td></tr>
+              <tr class="total"><th scope="row">예상 세전 순수익</th><td>11,203,334원</td><td>11,180,000원</td></tr>
+              <tr><th scope="row">ROI / 연환산 수익률</th><td>27.74% / 연 41.62%</td><td>7.29% / 연 7.29%</td></tr>
+              <tr><th scope="row">손익분기 매도가 (세전)</th><td>98,740,367원</td><td>343,775,100원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          소액 빌라는 낙찰가가 낮아 실투자금(4,038만 원)이 작은 대신 ROI가 27.74%로 높게 나오고,
+          대구 아파트는 실투자금(1억 5,340만 원)이 커서 수익률이 7.29%로 낮아집니다.
+          이처럼 같은 금액의 이익이라도 <strong>실투자금과 보유기간</strong>을 함께 봐야 투자 판단이 정확해집니다.
+          두 샘플 모두 양도소득세 전 금액이므로, 실제 매도 시에는 보유기간에 따른 양도소득세(위 ⑤ 참고)를 빼고 판단하세요.
+        </p>
+
+        <h3 id="faq">⑦ 자주 묻는 질문</h3>
+        <div class="faq">
+          <details>
+            <summary>경매 낙찰 후 총비용에는 어떤 항목이 들어가나요?</summary>
+            <div class="answer">
+              <p>
+                낙찰가, 취득세(지방교육세·농어촌특별세 포함), 경락잔금대출 이자, 명도비·이사비, 수리·인테리어비,
+                법무사·등기·채권할인 비용, 매도할 때 내는 중개수수료가 총비용에 포함됩니다.
+                양도소득세와 법인세는 계산에 포함하지 않은 세전 기준입니다.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>2026년 경매 취득세율은 어떻게 되나요?</summary>
+            <div class="answer">
+              <p>
+                무주택·1주택(비조정지역 2주택 포함)은 취득가액 6억 원 이하 1%, 6억 원 초과 9억 원 이하
+                (취득가액×2/3억−3)%, 9억 원 초과 3%입니다. 조정대상지역 2주택(비조정지역 3주택)은 8%,
+                조정대상지역 3주택 이상·비조정지역 4주택 이상·법인은 12% 중과이며, 비주거용 상가·토지는 4.6%입니다.
+                지방교육세와 농어촌특별세를 포함하면 85㎡ 이하 주택 기준 1.1~3.3%, 8.4%, 12.4%입니다.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>농어촌특별세는 언제 붙나요?</summary>
+            <div class="answer">
+              <p>
+                주택은 전용면적 85㎡(국민주택규모)를 초과할 때만 농어촌특별세가 붙습니다. 일반세율 구간은 0.2%,
+                8% 중과는 0.6%, 12% 중과는 1.0%입니다. 85㎡ 이하 주택은 농어촌특별세가 비과세이며,
+                비주거용 상가·토지는 면적과 관계없이 0.2%가 포함되어 합계 4.6%가 됩니다.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>경락잔금대출 이자는 어떻게 계산하나요?</summary>
+            <div class="answer">
+              <p>
+                이 계산기는 대출금액 × 연이자율 × 예상 보유기간(개월) ÷ 12로 단리 이자를 계산합니다.
+                대출금액은 낙찰가 × LTV 비율로 자동 계산하거나 직접 입력할 수 있으며, 보유기간 동안 원금을 갚지 않고
+                매도 시 일시상환한다고 가정합니다. 실제 금리와 인출 시점, 중도상환수수료는 은행 조건에 따라 달라질 수 있습니다.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>낙찰가율은 어떻게 계산하나요?</summary>
+            <div class="answer">
+              <p>
+                낙찰가율은 낙찰가 ÷ 감정가 × 100으로 계산합니다. 예를 들어 감정가 3억 8,000만 원인 물건을 3억 원에
+                낙찰받으면 낙찰가율은 78.9%입니다. 이 계산기는 낙찰가와 감정가를 입력하는 즉시 낙찰가율을
+                소수점 첫째 자리까지 표시합니다.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>매도 중개수수료 상한요율은 얼마인가요?</summary>
+            <div class="answer">
+              <p>
+                주택 매매 중개보수 상한요율은 거래금액 5천만 원 미만 0.6%(한도 25만 원), 5천만~2억 원 0.5%(한도 80만 원),
+                2억~9억 원 0.4%, 9억~12억 원 0.5%, 12억~15억 원 0.6%, 15억 원 이상 0.7%입니다.
+                주택 외 중개대상물은 0.9% 이내에서 협의하며, 중개보수에는 부가가치세가 별도입니다.
+                계산기에서 직접 입력으로 바꿀 수도 있습니다.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>양도소득세는 계산에 포함되나요?</summary>
+            <div class="answer">
+              <p>
+                포함되지 않습니다. 이 계산기의 순수익은 양도소득세·법인세 전(세전) 금액입니다.
+                양도소득세율은 주택·조합원입주권은 보유기간 1년 미만 70%, 1~2년 60%, 2년 이상 기본세율(6~45%)이고,
+                토지·상가 등 기타 부동산은 1년 미만 50%, 1~2년 40%, 2년 이상 기본세율입니다.
+                여기에 지방소득세 10%가 별도로 붙습니다.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>손익분기 매도가는 어떻게 계산되나요?</summary>
+            <div class="answer">
+              <p>
+                낙찰가, 취득세, 대출이자, 부대비용, 매도 중개수수료를 모두 회수하는 세전 매도가입니다.
+                중개수수료를 상한요율 자동 계산으로 두면 매도가 구간에 따라 요율이 달라지므로, 그 요율까지 함께 반영해
+                이익이 0원이 되는 최소 매도가를 계산합니다. 실제 매도가는 시세·협의에 따라 달라질 수 있습니다.
+              </p>
+            </div>
+          </details>
+        </div>
+
+      <p class="callout" style="margin-top:22px">
+        <span class="ico" aria-hidden="true">※</span>
+        <span>이 사이트의 모든 계산 결과는 <strong>모의 계산 결과이며 실제 세액·대출이자·매도가 등은 개별 사정에 따라 달라질 수 있습니다.</strong>
+          기준 자료는 <strong>지방세법 제11조·제13조의2·제151조, 농어촌특별세법 제5조, 소득세법 제104조, 공인중개사법 시행규칙 별표 1</strong>,
+          서울시 ETAX·지방자치단체 취득세 안내, 국세청 양도소득세 세율 안내(2026년 현행)입니다.
+          실제 신고·납부 전에는 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>,
+          <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>,
+          <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 홈택스</a>와 관할 지자체·세무서에서 확인하세요.</span>
+      </p>
+    </article>
+
+    <!-- ── 다른 계산기 ─────────────────────────────────────── -->
+    <nav class="next-links next-links--4" aria-label="다른 계산기">
+      <a href="https://nannanii.github.io/gongmuwon-calc/">
+        <strong>공무원 봉급·실수령액 계산기</strong>
+        <span>2026년 봉급표로 이번 달 통장에 들어올 금액</span>
+      </a>
+      <a href="https://nannanii.github.io/year-end-tax-calc/">
+        <strong>2026 연말정산 환급액 계산기</strong>
+        <span>총급여와 지출만 넣고 예상 환급액 확인</span>
+      </a>
+      <a href="https://nannanii.github.io/youth-savings-calc/">
+        <strong>2026 청년미래적금·ISA 비교 계산기</strong>
+        <span>청년미래적금 가입 판정과 3년 만기 수령액 비교</span>
+      </a>
+      <a href="about.html">
+        <strong>사이트 소개·계산 기준</strong>
+        <span>근거 법령과 면책공고, 문의처</span>
+      </a>
+    </nav>
+
+    <!-- [광고 슬롯 ③] 하단 (푸터 위) -->
+    <div class="ad-slot" aria-hidden="true" style="margin-bottom:0">광고 영역 · 하단</div>
+
+    <noscript>
+      <p class="callout" style="margin-top:20px">
+        <span class="ico" aria-hidden="true">!</span>
+        <span>이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜면 계산 결과가 표시됩니다.</span>
+      </p>
+    </noscript>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">경</span>
+          <span class="brand-name">경매 수익 계산기<small>2026 경매 순수익·취득세·대출이자 · 무료</small></span>
+        </a>
+        <p>
+          2026년 현행 지방세법·소득세법·공인중개사법 시행규칙을 바탕으로 경매 취득세, 경락잔금대출 이자,
+          부대비용, 매도 중개수수료를 반영한 세전 순수익과 수익률을 계산합니다.
+          모든 계산은 사용자의 브라우저에서만 이루어지며 입력값이 서버로 전송되지 않습니다.
+        </p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="#calc">순수익 계산</a></li>
+          <li><a href="#structure">비용 구조</a></li>
+          <li><a href="#guide">계산 원리</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개·면책공고</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a></li>
+          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 경매 수익 계산기. 본 사이트는 정부·공공기관과 무관한 개인 운영 정보 제공 사이트입니다.</span>
+      <span>기준: 지방세법 · 농어촌특별세법 · 소득세법 제104조 · 공인중개사법 시행규칙 별표 1 (2026년 현행)</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
