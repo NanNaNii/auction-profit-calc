@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>2026 부동산 경매 취득세 중과·예외 정리 (지방교육세·농특세 포함) | 경매 수익 계산기</title>
+<meta name="description" content="2026년 현행 지방세법 기준 부동산 경매 취득세율을 정리했습니다. 무주택·1주택 1~3%(6억 초과 9억 이하 산식), 조정지역 2주택 8%, 3주택 이상·법인 12%, 비주거 4.6%와 지방교육세·농어촌특별세(85㎡ 초과)까지 금액 예시로 확인하세요.">
+<meta name="author" content="경매 수익 계산기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0e2440">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Google AdSense 사이트 소유 확인 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9350184726205705" crossorigin="anonymous"></script>
+
+<link rel="canonical" href="https://nannanii.github.io/auction-profit-calc/guides/acquisition-tax-guide-2026.html">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="경매 수익 계산기">
+<meta property="og:title" content="2026 부동산 경매 취득세 중과·예외 정리 (지방교육세·농특세 포함)">
+<meta property="og:description" content="무주택 1~3%, 중과 8%·12%, 비주거 4.6%와 지방교육세·농어촌특별세를 3억·7억·10억 원 예시로 정리했습니다.">
+<meta property="og:url" content="https://nannanii.github.io/auction-profit-calc/guides/acquisition-tax-guide-2026.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 부동산 경매 취득세 중과·예외 정리 (지방교육세·농특세 포함)">
+<meta name="twitter:description" content="무주택 1~3%, 중과 8%·12%, 비주거 4.6%와 지방교육세·농어촌특별세를 3억·7억·10억 원 예시로 정리했습니다.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2f57'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EA%B2%BD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "2026 부동산 경매 취득세 중과·예외 정리 (지방교육세·농특세 포함)",
+      "description": "무주택 1~3%, 중과 8%·12%, 비주거 4.6%와 지방교육세·농어촌특별세를 3억·7억·10억 원 예시로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "mainEntityOfPage": "https://nannanii.github.io/auction-profit-calc/guides/acquisition-tax-guide-2026.html",
+      "author": {
+        "@type": "Organization",
+        "name": "경매 수익 계산기",
+        "url": "https://nannanii.github.io/auction-profit-calc/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "경매 수익 계산기",
+        "url": "https://nannanii.github.io/auction-profit-calc/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "nannanii.github.io 계산기",
+        "url": "https://nannanii.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "계산기 포털",
+          "item": "https://nannanii.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "경매 수익 계산기",
+          "item": "https://nannanii.github.io/auction-profit-calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2026 부동산 경매 취득세 중과·예외 정리",
+          "item": "https://nannanii.github.io/auction-profit-calc/guides/acquisition-tax-guide-2026.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "경매로 취득세 과세표준은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "경매로 부동산을 취득할 때 취득세 과세표준은 사실상의 취득가격인 낙찰가입니다. 여기에 취득세 본세와 지방교육세, 주택은 전용면적 85㎡ 초과 시 농어촌특별세가 더해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6억 원 초과 9억 원 이하 주택의 취득세율은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고정 세율이 아니라 (취득가액[억 원] × 2/3 − 3)% 산식으로 1%에서 3%까지 연속적으로 올라갑니다. 6억 5,000만 원은 1.3333%, 7억 원은 1.6667%, 8억 원은 2.3333%, 9억 원은 3%이며 소수점 다섯째 자리에서 반올림해 넷째 자리까지 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "조정대상지역 2주택 취득세 8% 중과는 2026년에도 유효한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 2022년 정부가 발표한 다주택 취득세 완화안(조정지역 2주택 8%→1~3%, 3주택 12%→6%)은 국회를 통과하지 않아 2026년 현행법도 8%·12% 중과가 그대로 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전용 85㎡ 이하와 초과의 차이는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "농어촌특별세는 주택의 경우 전용면적 85㎡(국민주택규모)를 초과할 때만 붙습니다. 85㎡ 이하 주택은 농어촌특별세가 비과세이고, 비주거용 상가·토지는 면적과 관계없이 0.2%가 항상 포함됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* ── 심화 가이드 전용 ───────────────────────────── */
+  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 0; font-size: .82rem; color: var(--muted); }
+  .breadcrumb a { color: var(--muted); }
+  .breadcrumb a:hover { color: var(--brand); }
+  .breadcrumb span { color: #b4c3d6; }
+  .breadcrumb strong { color: var(--ink-2); font-weight: 700; }
+  .guide-hero { padding: 16px 0 4px; }
+  .guide-hero h1 { font-size: clamp(1.5rem, 4.2vw, 2.2rem); font-weight: 800; letter-spacing: -.035em; }
+  .guide-hero .lead { max-width: 74ch; }
+  .guide-article { margin-top: 18px; }
+  .guide-article h2 { scroll-margin-top: 14px; }
+  .guide-article h2 .no { display: inline-flex; align-items: center; justify-content: center; width: 1.55em; height: 1.55em; margin-right: 8px; border-radius: 8px; background: var(--brand-soft); color: var(--brand-dark); font-size: .72em; font-weight: 800; vertical-align: 2px; }
+  .key-figures { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 16px 0 4px; }
+  .key-figures > div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+  .key-figures span { display: block; font-size: .76rem; font-weight: 600; color: var(--muted); }
+  .key-figures strong { display: block; margin-top: 3px; font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .key-figures small { display: block; margin-top: 2px; font-size: .74rem; color: var(--muted); }
+  .cta-box { margin: 24px 0 0; padding: 20px 22px; border-radius: 16px; background: linear-gradient(150deg, #10305a 0%, #1a4a8c 60%, #1b56a8 100%); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .cta-box strong { display: block; font-size: 1.04rem; font-weight: 800; color: #fff; }
+  .cta-box span { display: block; margin-top: 4px; font-size: .86rem; color: #d6e3f7; }
+  .cta-box a { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: #fff; color: var(--brand-dark); font-weight: 800; font-size: .92rem; text-decoration: none; }
+  .cta-box a:hover { transform: translateY(-1px); }
+  .series-links { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); margin-top: 16px; margin-bottom: 8px; }
+  @media (min-width: 720px) { .series-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .series-links a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; color: var(--ink); box-shadow: var(--shadow); text-decoration: none; transition: transform .14s, border-color .15s; }
+  .series-links a:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .series-links strong { display: block; font-size: .95rem; font-weight: 800; }
+  .series-links span { display: block; margin-top: 4px; font-size: .8rem; color: var(--muted); }
+  .data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
+  .data-table td.strong { font-weight: 800; color: var(--ink); }
+  .data-table td.pos { color: var(--teal); font-weight: 800; }
+  .data-table td.neg { color: var(--red); font-weight: 800; }
+  .check-list { list-style: none; padding-left: 0; margin-top: 10px; }
+  .check-list li { position: relative; padding-left: 24px; margin-top: 8px; }
+  .check-list li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 6px; border-left: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(-45deg); }
+  .article .note { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 560px) { .cta-box { padding: 18px; } .cta-box a { width: 100%; justify-content: center; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">경</span>
+      <span class="brand-name">경매 수익 계산기<small>2026 경매 순수익·취득세·대출이자 · 무료</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html#calc">순수익 계산</a>
+      <a href="../index.html#structure">비용 구조</a>
+      <a href="../index.html#guide">계산 원리</a>
+      <a href="../index.html#faq">자주 묻는 질문</a>
+      <a href="../about.html">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="https://nannanii.github.io/">계산기 포털</a><span aria-hidden="true">›</span>
+      <a href="../index.html">경매 수익 계산기</a><span aria-hidden="true">›</span>
+      <strong>2026 부동산 경매 취득세 중과·예외 정리</strong>
+    </nav>
+
+    <section class="hero guide-hero">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2026년 현행 지방세법 · 취득세 가이드</p>
+      <h1>2026 부동산 경매 취득세 중과·예외 정리</h1>
+      <p class="lead">취득세 본세에 지방교육세와 농어촌특별세까지 더하면 같은 3억 원 낙찰이라도 세금이 330만 원부터 4,020만 원까지 벌어집니다. 2026년 현행 세율과 경계·예외를 금액 예시로 정리했습니다.</p>
+      <div class="hero-meta">
+        <span class="chip"><strong>무주택·1주택</strong> 1~3%</span>
+        <span class="chip"><strong>중과</strong> 8% · 12%</span>
+        <span class="chip"><strong>비주거</strong> 4.6%</span>
+        <span class="chip"><strong>농특세</strong> 85㎡ 초과 주택만</span>
+      </div>
+    </section>
+
+    <article class="article guide-article">
+      <h2>경매 취득세는 본세만 보면 안 됩니다</h2>
+      <p>
+        부동산 경매에서 낙찰자는 낙찰가 외에 <strong>취득세</strong>를 내야 합니다. 그런데 실제 고지액은 취득세
+        본세만이 아니라 <strong>지방교육세</strong>와 <strong>농어촌특별세</strong>가 함께 붙습니다. 게다가 주택 수와
+        조정대상지역 여부, 전용면적 85㎡ 초과 여부에 따라 세율이 1%에서 13.4%까지 달라지므로, 같은 3억 원
+        낙찰이라도 세금이 330만 원부터 4,020만 원까지 벌어집니다. 이 가이드는 2026년 현행 지방세법과
+        계산기 취득세 함수를 기준으로 세율 구조와 실제 금액을 정리했습니다.
+      </p>
+      <div class="key-figures">
+        <div><span>과세표준</span><strong>낙찰가</strong><small>사실상의 취득가격</small></div>
+        <div><span>무주택·1주택</span><strong>1~3%</strong><small>6억 이하 1% · 9억 초과 3%</small></div>
+        <div><span>중과</span><strong>8% · 12%</strong><small>조정 2주택 · 3주택 이상·법인</small></div>
+        <div><span>비주거</span><strong>4.6%</strong><small>취득세 4% + 교육세 0.4% + 농특세 0.2%</small></div>
+      </div>
+      <div class="formula">
+        취득세 합계 = 취득세 본세(과세표준 × 취득세율) + 지방교육세(과세표준 × 지방교육세율) + 농어촌특별세(과세표준 × 농특세율)<br>
+        세목별로 10원 미만은 절사합니다.
+      </div>
+
+      <h2>① 세율 한눈에 보기 — 유형별 본세·지방교육세·농어촌특별세</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>2026년 부동산 유상취득 세율표 (지방세법 제11조·제13조의2, 농어촌특별세법 제5조)</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">취득세</th>
+              <th scope="col">지방교육세</th>
+              <th scope="col">농어촌특별세</th>
+              <th scope="col">합계 (85㎡ 이하)</th>
+              <th scope="col">합계 (85㎡ 초과)</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row">무주택·1주택 (비조정 2주택 포함) — 6억 원 이하</th><td class="num">1%</td><td class="num">0.1%</td><td class="num">0.2% (85㎡ 초과)</td><td class="num">1.1%</td><td class="num">1.3%</td></tr>
+          <tr><th scope="row">무주택·1주택 — 6억 초과 ~ 9억 이하</th><td class="num">(취득가[억]×2/3−3)%</td><td class="num">취득세율의 1/10</td><td class="num">0.2% (85㎡ 초과)</td><td class="num">1.1~3.3%</td><td class="num">1.3~3.5%</td></tr>
+          <tr><th scope="row">무주택·1주택 — 9억 원 초과</th><td class="num">3%</td><td class="num">0.3%</td><td class="num">0.2% (85㎡ 초과)</td><td class="num">3.3%</td><td class="num">3.5%</td></tr>
+          <tr><th scope="row">조정지역 2주택 · 비조정 3주택</th><td class="num">8%</td><td class="num">0.4%</td><td class="num">0.6% (85㎡ 초과)</td><td class="num">8.4%</td><td class="num">9.0%</td></tr>
+          <tr><th scope="row">조정 3주택 이상 · 비조정 4주택 이상 · 법인</th><td class="num">12%</td><td class="num">0.4%</td><td class="num">1.0% (85㎡ 초과)</td><td class="num">12.4%</td><td class="num">13.4%</td></tr>
+          <tr class="total"><th scope="row">비주거 상가·토지 (유상취득)</th><td class="num">4%</td><td class="num">0.4%</td><td class="num">0.2% (항상)</td><td class="num">4.6%</td><td class="num">4.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>지방교육세</strong> — 일반세율 구간(1~3%)은 취득세율의 1/10, 8%·12% 중과는 0.4%, 비주거용은 0.4%입니다.</li>
+        <li><strong>농어촌특별세</strong> — 주택은 전용면적 85㎡ 초과 시에만 일반 0.2%, 8% 중과 0.6%, 12% 중과 1.0%가 붙습니다. 85㎡ 이하 주택은 비과세입니다.</li>
+        <li><strong>비주거용(상가·토지 등)</strong> — 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = 4.6%로 면적과 관계없이 고정입니다.</li>
+      </ul>
+
+      <h2>② 무주택·1주택(비조정 2주택 포함) 취득가액별 세율과 금액</h2>
+      <p>
+        6억 원 초과 9억 원 이하 구간은 고정 세율이 아니라 <strong>(취득가액[억 원] × 2/3 − 3)%</strong> 산식으로
+        1%에서 3%까지 연속적으로 올라갑니다. 소수점 다섯째 자리에서 반올림해 넷째 자리까지 표시합니다.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>무주택·1주택 취득가액별 취득세·합계세율·총액 (단위: 원)</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">취득가액(낙찰가)</th>
+              <th scope="col" rowspan="2">취득세율</th>
+              <th scope="col" rowspan="2">지방교육세율</th>
+              <th scope="colgroup" colspan="3">전용 85㎡ 이하</th>
+              <th scope="colgroup" colspan="2">전용 85㎡ 초과</th>
+            </tr>
+            <tr>
+              <th scope="col">농특세율</th>
+              <th scope="col">합계세율</th>
+              <th scope="col">합계 금액</th>
+              <th scope="col">합계세율</th>
+              <th scope="col">합계 금액</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row">300,000,000원</th>
+            <td class="num">1%</td>
+            <td class="num">0.1%</td>
+            <td class="num">0%</td>
+            <td class="num">1.1%</td>
+            <td class="num strong">3,300,000</td>
+            <td class="num">1.3%</td>
+            <td class="num strong">3,900,000</td>
+          </tr>
+          <tr>
+            <th scope="row">600,000,000원</th>
+            <td class="num">1%</td>
+            <td class="num">0.1%</td>
+            <td class="num">0%</td>
+            <td class="num">1.1%</td>
+            <td class="num strong">6,600,000</td>
+            <td class="num">1.3%</td>
+            <td class="num strong">7,800,000</td>
+          </tr>
+          <tr>
+            <th scope="row">650,000,000원</th>
+            <td class="num">1.3333%</td>
+            <td class="num">0.1333%</td>
+            <td class="num">0%</td>
+            <td class="num">1.4666%</td>
+            <td class="num strong">9,532,900</td>
+            <td class="num">1.6666%</td>
+            <td class="num strong">10,832,900</td>
+          </tr>
+          <tr>
+            <th scope="row">700,000,000원</th>
+            <td class="num">1.6667%</td>
+            <td class="num">0.1667%</td>
+            <td class="num">0%</td>
+            <td class="num">1.8334%</td>
+            <td class="num strong">12,833,800</td>
+            <td class="num">2.0334%</td>
+            <td class="num strong">14,233,800</td>
+          </tr>
+          <tr>
+            <th scope="row">750,000,000원</th>
+            <td class="num">2%</td>
+            <td class="num">0.2%</td>
+            <td class="num">0%</td>
+            <td class="num">2.2%</td>
+            <td class="num strong">16,500,000</td>
+            <td class="num">2.4%</td>
+            <td class="num strong">18,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row">800,000,000원</th>
+            <td class="num">2.3333%</td>
+            <td class="num">0.2333%</td>
+            <td class="num">0%</td>
+            <td class="num">2.5666%</td>
+            <td class="num strong">20,532,800</td>
+            <td class="num">2.7666%</td>
+            <td class="num strong">22,132,800</td>
+          </tr>
+          <tr>
+            <th scope="row">850,000,000원</th>
+            <td class="num">2.6667%</td>
+            <td class="num">0.2667%</td>
+            <td class="num">0%</td>
+            <td class="num">2.9334%</td>
+            <td class="num strong">24,933,900</td>
+            <td class="num">3.1334%</td>
+            <td class="num strong">26,633,900</td>
+          </tr>
+          <tr>
+            <th scope="row">900,000,000원</th>
+            <td class="num">3%</td>
+            <td class="num">0.3%</td>
+            <td class="num">0%</td>
+            <td class="num">3.3%</td>
+            <td class="num strong">29,700,000</td>
+            <td class="num">3.5%</td>
+            <td class="num strong">31,500,000</td>
+          </tr>
+          <tr>
+            <th scope="row">1,000,000,000원</th>
+            <td class="num">3%</td>
+            <td class="num">0.3%</td>
+            <td class="num">0%</td>
+            <td class="num">3.3%</td>
+            <td class="num strong">33,000,000</td>
+            <td class="num">3.5%</td>
+            <td class="num strong">35,000,000</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        표가 넓어 모바일에서는 좌우로 스크롤해 볼 수 있습니다. 모든 금액은 계산기 취득세 함수로 산출했으며,
+        세목별 10원 미만 절사와 지자체 단수처리에 따라 원 단위가 다를 수 있습니다.
+      </p>
+      <p>
+        예를 들어 6억 5,000만 원 주택(85㎡ 초과)은 취득세율 1.3333%, 지방교육세 0.1333%, 농어촌특별세 0.2%로
+        합계세율 1.6666%, 총액 10,832,900원입니다. 7억 원(85㎡ 초과)은 2.0334%, 14,233,800원, 9억 원부터는
+        취득세율 3%가 적용되어 85㎡ 초과 기준 3.5%(31,500,000원)가 됩니다. 6억 원과 9억 원은 산식이 끊기지 않고
+        그대로 이어집니다(6억 원 1%, 9억 원 3%).
+      </p>
+
+      <h2>③ 중과·비주거 세율 — 금액으로 보면 이만큼 차이 납니다</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>3억·7억·10억 원 낙찰 시 유형별 취득세 상세 (단위: 원)</caption>
+          <thead>
+            <tr>
+              <th scope="col">취득가액·유형</th>
+              <th scope="col">면적</th>
+              <th scope="col">취득세율</th>
+              <th scope="col">교육세율</th>
+              <th scope="col">농특세율</th>
+              <th scope="col">합계세율</th>
+              <th scope="col">취득세</th>
+              <th scope="col">지방교육세</th>
+              <th scope="col">농특세</th>
+              <th scope="col">합계</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row">3억 원 무주택·1주택 (비조정 2주택 포함)</th>
+            <td>85㎡ 이하</td>
+            <td class="num">1%</td>
+            <td class="num">0.1%</td>
+            <td class="num">0%</td>
+            <td class="num">1.1%</td>
+            <td class="num">3,000,000</td>
+            <td class="num">300,000</td>
+            <td class="num">0</td>
+            <td class="num strong">3,300,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 무주택·1주택 (비조정 2주택 포함)</th>
+            <td>85㎡ 초과</td>
+            <td class="num">1%</td>
+            <td class="num">0.1%</td>
+            <td class="num">0.2%</td>
+            <td class="num">1.3%</td>
+            <td class="num">3,000,000</td>
+            <td class="num">300,000</td>
+            <td class="num">600,000</td>
+            <td class="num strong">3,900,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정지역 2주택 · 비조정 3주택</th>
+            <td>85㎡ 이하</td>
+            <td class="num">8%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0%</td>
+            <td class="num">8.4%</td>
+            <td class="num">24,000,000</td>
+            <td class="num">1,200,000</td>
+            <td class="num">0</td>
+            <td class="num strong">25,200,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정지역 2주택 · 비조정 3주택</th>
+            <td>85㎡ 초과</td>
+            <td class="num">8%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0.6%</td>
+            <td class="num">9%</td>
+            <td class="num">24,000,000</td>
+            <td class="num">1,200,000</td>
+            <td class="num">1,800,000</td>
+            <td class="num strong">27,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정 3주택 이상 · 비조정 4주택 이상 · 법인</th>
+            <td>85㎡ 이하</td>
+            <td class="num">12%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0%</td>
+            <td class="num">12.4%</td>
+            <td class="num">36,000,000</td>
+            <td class="num">1,200,000</td>
+            <td class="num">0</td>
+            <td class="num strong">37,200,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정 3주택 이상 · 비조정 4주택 이상 · 법인</th>
+            <td>85㎡ 초과</td>
+            <td class="num">12%</td>
+            <td class="num">0.4%</td>
+            <td class="num">1%</td>
+            <td class="num">13.4%</td>
+            <td class="num">36,000,000</td>
+            <td class="num">1,200,000</td>
+            <td class="num">3,000,000</td>
+            <td class="num strong">40,200,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 비주거 상가·토지</th>
+            <td>—</td>
+            <td class="num">4%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0.2%</td>
+            <td class="num">4.6%</td>
+            <td class="num">12,000,000</td>
+            <td class="num">1,200,000</td>
+            <td class="num">600,000</td>
+            <td class="num strong">13,800,000</td>
+          </tr>
+          <tr>
+            <th scope="row">7억 원 무주택·1주택 (비조정 2주택 포함)</th>
+            <td>85㎡ 이하</td>
+            <td class="num">1.6667%</td>
+            <td class="num">0.1667%</td>
+            <td class="num">0%</td>
+            <td class="num">1.8334%</td>
+            <td class="num">11,666,900</td>
+            <td class="num">1,166,900</td>
+            <td class="num">0</td>
+            <td class="num strong">12,833,800</td>
+          </tr>
+          <tr>
+            <th scope="row"> 무주택·1주택 (비조정 2주택 포함)</th>
+            <td>85㎡ 초과</td>
+            <td class="num">1.6667%</td>
+            <td class="num">0.1667%</td>
+            <td class="num">0.2%</td>
+            <td class="num">2.0334%</td>
+            <td class="num">11,666,900</td>
+            <td class="num">1,166,900</td>
+            <td class="num">1,400,000</td>
+            <td class="num strong">14,233,800</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정지역 2주택 · 비조정 3주택</th>
+            <td>85㎡ 이하</td>
+            <td class="num">8%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0%</td>
+            <td class="num">8.4%</td>
+            <td class="num">56,000,000</td>
+            <td class="num">2,800,000</td>
+            <td class="num">0</td>
+            <td class="num strong">58,800,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정지역 2주택 · 비조정 3주택</th>
+            <td>85㎡ 초과</td>
+            <td class="num">8%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0.6%</td>
+            <td class="num">9%</td>
+            <td class="num">56,000,000</td>
+            <td class="num">2,800,000</td>
+            <td class="num">4,200,000</td>
+            <td class="num strong">63,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정 3주택 이상 · 비조정 4주택 이상 · 법인</th>
+            <td>85㎡ 이하</td>
+            <td class="num">12%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0%</td>
+            <td class="num">12.4%</td>
+            <td class="num">84,000,000</td>
+            <td class="num">2,800,000</td>
+            <td class="num">0</td>
+            <td class="num strong">86,800,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정 3주택 이상 · 비조정 4주택 이상 · 법인</th>
+            <td>85㎡ 초과</td>
+            <td class="num">12%</td>
+            <td class="num">0.4%</td>
+            <td class="num">1%</td>
+            <td class="num">13.4%</td>
+            <td class="num">84,000,000</td>
+            <td class="num">2,800,000</td>
+            <td class="num">7,000,000</td>
+            <td class="num strong">93,800,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 비주거 상가·토지</th>
+            <td>—</td>
+            <td class="num">4%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0.2%</td>
+            <td class="num">4.6%</td>
+            <td class="num">28,000,000</td>
+            <td class="num">2,800,000</td>
+            <td class="num">1,400,000</td>
+            <td class="num strong">32,200,000</td>
+          </tr>
+          <tr>
+            <th scope="row">10억 원 무주택·1주택 (비조정 2주택 포함)</th>
+            <td>85㎡ 이하</td>
+            <td class="num">3%</td>
+            <td class="num">0.3%</td>
+            <td class="num">0%</td>
+            <td class="num">3.3%</td>
+            <td class="num">30,000,000</td>
+            <td class="num">3,000,000</td>
+            <td class="num">0</td>
+            <td class="num strong">33,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 무주택·1주택 (비조정 2주택 포함)</th>
+            <td>85㎡ 초과</td>
+            <td class="num">3%</td>
+            <td class="num">0.3%</td>
+            <td class="num">0.2%</td>
+            <td class="num">3.5%</td>
+            <td class="num">30,000,000</td>
+            <td class="num">3,000,000</td>
+            <td class="num">2,000,000</td>
+            <td class="num strong">35,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정지역 2주택 · 비조정 3주택</th>
+            <td>85㎡ 이하</td>
+            <td class="num">8%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0%</td>
+            <td class="num">8.4%</td>
+            <td class="num">80,000,000</td>
+            <td class="num">4,000,000</td>
+            <td class="num">0</td>
+            <td class="num strong">84,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정지역 2주택 · 비조정 3주택</th>
+            <td>85㎡ 초과</td>
+            <td class="num">8%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0.6%</td>
+            <td class="num">9%</td>
+            <td class="num">80,000,000</td>
+            <td class="num">4,000,000</td>
+            <td class="num">6,000,000</td>
+            <td class="num strong">90,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정 3주택 이상 · 비조정 4주택 이상 · 법인</th>
+            <td>85㎡ 이하</td>
+            <td class="num">12%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0%</td>
+            <td class="num">12.4%</td>
+            <td class="num">120,000,000</td>
+            <td class="num">4,000,000</td>
+            <td class="num">0</td>
+            <td class="num strong">124,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 조정 3주택 이상 · 비조정 4주택 이상 · 법인</th>
+            <td>85㎡ 초과</td>
+            <td class="num">12%</td>
+            <td class="num">0.4%</td>
+            <td class="num">1%</td>
+            <td class="num">13.4%</td>
+            <td class="num">120,000,000</td>
+            <td class="num">4,000,000</td>
+            <td class="num">10,000,000</td>
+            <td class="num strong">134,000,000</td>
+          </tr>
+          <tr>
+            <th scope="row"> 비주거 상가·토지</th>
+            <td>—</td>
+            <td class="num">4%</td>
+            <td class="num">0.4%</td>
+            <td class="num">0.2%</td>
+            <td class="num">4.6%</td>
+            <td class="num">40,000,000</td>
+            <td class="num">4,000,000</td>
+            <td class="num">2,000,000</td>
+            <td class="num strong">46,000,000</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        3억 원 낙찰 기준으로 무주택·1주택(85㎡ 초과)은 3,900,000원이지만, 조정지역 2주택(8% 중과)은
+        27,000,000원, 조정 3주택 이상·법인(12% 중과)은 40,200,000원, 비주거 상가·토지는 13,800,000원입니다.
+        7억 원 낙찰이면 무주택·1주택(85㎡ 초과)은 14,233,800원인데 조정지역 2주택은 63,000,000원으로
+        4배 이상 차이가 납니다.
+      </p>
+
+      <h2>④ 같은 3억 원 낙찰인데 취득세가 2,310만 원 더 나오면</h2>
+      <p>
+        경매 수익 계산기의 대구 아파트 3억 원 샘플(예상 매도가 3억 5,500만 원, LTV 60%, 12개월, 부대비용
+        2,950만 원)에 그대로 대입해 보겠습니다.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>취득세 차이가 경매 순수익에 미치는 영향 (3억 원 낙찰, 3억 5,500만 원 매도, 단위: 원)</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">무주택·1주택 (1.3%)</th><th scope="col">조정지역 2주택 (9.0%)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">취득세 합계</th><td class="num">3,900,000</td><td class="num">27,000,000</td></tr>
+            <tr><th scope="row">총비용</th><td class="num">343,820,000</td><td class="num">366,920,000</td></tr>
+            <tr><th scope="row">필요 실투자금</th><td class="num">153,400,000</td><td class="num">176,500,000</td></tr>
+            <tr class="total"><th scope="row">예상 세전 순수익</th><td class="num">11,180,000</td><td class="num neg">-11,920,000</td></tr>
+            <tr><th scope="row">ROI</th><td class="num">7.29%</td><td class="num neg">-6.75%</td></tr>
+            <tr><th scope="row">손익분기 매도가</th><td class="num">343,775,100</td><td class="num">366,967,871</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        취득세만 3,900,000원에서 27,000,000원으로 23,100,000원 늘어나면서, 11,180,000원 흑자였던 거래가
+        11,920,000원 적자로 바뀝니다. 경매 입찰 전에 <strong>내 주택 수(조정대상지역 2주택·비조정 3주택·법인 등)와
+        전용면적 85㎡ 초과 여부</strong>를 반드시 확인해야 하는 이유입니다.
+      </p>
+
+      <h2>⑤ 헷갈리는 경계와 예외 정리</h2>
+      <ul>
+        <li><strong>6억·9억 경계</strong> — 6억 원 이하는 1%, 6억 원 초과부터 (취득가[억]×2/3−3)% 산식이 적용되어 9억 원에서 3%에 도달하고, 9억 원 초과는 3%입니다. 산식은 끊기지 않고 연속입니다.</li>
+        <li><strong>85㎡ 경계</strong> — 농어촌특별세는 주택 전용면적 85㎡ 초과 시에만 붙습니다. 85㎡ 이하 주택은 농특세 0원, 85㎡ 초과는 일반 0.2%·8% 중과 0.6%·12% 중과 1.0%입니다.</li>
+        <li><strong>조정대상지역</strong> — 조정대상지역 지정 현황은 수시로 바뀝니다. 취득 시점에 해당 지역이 조정대상지역인지 꼭 확인하세요.</li>
+        <li><strong>2026년 현행 중과 유지</strong> — 2022년 정부가 발표한 다주택 취득세 완화안(조정지역 2주택 8%→1~3%, 3주택 12%→6%)은 국회를 통과하지 않아 2026년 현행법도 8%·12% 중과가 그대로 적용됩니다.</li>
+        <li><strong>계산기에 반영하지 않은 감면·예외</strong> — 일시적 2주택, 지방세법 시행령상 중과 제외 주택, 생애최초·출산·양육 감면 등은 이 계산기에 반영하지 않았습니다. 해당되면 관할 시·군·구 세무부서에서 확인하세요.</li>
+        <li><strong>절사·단수</strong> — 세목별로 10원 미만은 절사하며, 실제 고지액은 지자체 단수처리에 따라 원 단위가 다를 수 있습니다.</li>
+        <li><strong>지역 차이</strong> — 취득세율은 지방세법상 전국 공통입니다. 대구·수도권 차이는 조정대상지역 지정 여부와 주택 수에 따른 중과 여부에서 발생합니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details open>
+          <summary>경매로 취득세 과세표준은 무엇인가요?</summary>
+          <div class="answer"><p>경매로 부동산을 취득할 때 취득세 과세표준은 사실상의 취득가격인 낙찰가입니다. 여기에 취득세 본세와 지방교육세, 주택은 전용면적 85㎡ 초과 시 농어촌특별세가 더해집니다.</p></div>
+        </details>
+        <details>
+          <summary>6억 원 초과 9억 원 이하 주택의 취득세율은 어떻게 계산하나요?</summary>
+          <div class="answer"><p>고정 세율이 아니라 (취득가액[억 원] × 2/3 − 3)% 산식으로 1%에서 3%까지 연속적으로 올라갑니다. 6억 5,000만 원은 1.3333%, 7억 원은 1.6667%, 8억 원은 2.3333%, 9억 원은 3%이며 소수점 다섯째 자리에서 반올림해 넷째 자리까지 씁니다.</p></div>
+        </details>
+        <details>
+          <summary>조정대상지역 2주택 취득세 8% 중과는 2026년에도 유효한가요?</summary>
+          <div class="answer"><p>네. 2022년 정부가 발표한 다주택 취득세 완화안(조정지역 2주택 8%→1~3%, 3주택 12%→6%)은 국회를 통과하지 않아 2026년 현행법도 8%·12% 중과가 그대로 적용됩니다.</p></div>
+        </details>
+        <details>
+          <summary>전용 85㎡ 이하와 초과의 차이는 무엇인가요?</summary>
+          <div class="answer"><p>농어촌특별세는 주택의 경우 전용면적 85㎡(국민주택규모)를 초과할 때만 붙습니다. 85㎡ 이하 주택은 농어촌특별세가 비과세이고, 비주거용 상가·토지는 면적과 관계없이 0.2%가 항상 포함됩니다.</p></div>
+        </details>
+      </div>
+      <p class="callout">
+        <span class="ico" aria-hidden="true">※</span>
+        <span>이 가이드의 모든 세율·금액은 2026년 현행 지방세법 제11조·제13조의2, 농어촌특별세법 제5조와 계산기 공식을 기준으로 한
+          <strong>참고용 모의 계산 결과</strong>입니다. 실제 신고·납부 전에는 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>,
+          <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>와 관할 지자체 세무부서에서 확인하세요.</span>
+      </p>
+    </article>
+
+    <aside class="cta-box" aria-label="계산기 바로가기">
+      <div>
+        <strong>내 낙찰가·주택 수로 취득세 계산하기</strong>
+        <span>낙찰가, 주택 수 구분, 전용면적 85㎡ 초과 여부를 고르면 취득세·지방교육세·농특세와 경매 순수익을 계산합니다.</span>
+      </div>
+      <a href="../index.html#calc">경매 취득세·순수익 계산기 <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <nav class="series-links" aria-label="이어서 볼 가이드">
+      <a href="apartment-300m-sim.html">
+        <strong>3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션</strong>
+        <span>낙찰가율 70~95%, LTV·보유기간·부대비용별 ROI 비교</span>
+      </a>
+      <a href="https://nannanii.github.io/">
+        <strong>계산기 4종 통합 포털</strong>
+        <span>공무원·연말정산·청년적금·경매 계산기와 가이드 8편</span>
+      </a>
+      <a href="https://nannanii.github.io/year-end-tax-calc/">
+        <strong>2026 연말정산 환급액 계산기</strong>
+        <span>총급여와 지출만 넣고 예상 환급액 확인</span>
+      </a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">경</span>
+          <span class="brand-name">경매 수익 계산기<small>2026 경매 순수익·취득세·대출이자 · 무료</small></span>
+        </a>
+        <p>
+          2026년 현행 지방세법·소득세법·공인중개사법 시행규칙을 바탕으로 경매 취득세, 경락잔금대출 이자, 부대비용, 매도 중개수수료를 반영한 세전 순수익과 수익률을 계산합니다. 모든 계산은 사용자의 브라우저에서만 이루어지며 입력값이 서버로 전송되지 않습니다.
+        </p>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">사이트 소개·면책공고</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="mailto:gongmuwon.calc.help@gmail.com">gongmuwon.calc.help@gmail.com</a></li>
+          <li><a href="https://nannanii.github.io/">계산기 4종 통합 포털</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>심화 가이드</h4>
+        <ul>
+          <li><a href="apartment-300m-sim.html">3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션</a></li>
+          <li><a href="https://nannanii.github.io/">계산기 4종 통합 포털</a></li>
+          <li><a href="https://nannanii.github.io/">전체 가이드 8편 보기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 경매 수익 계산기. 본 사이트는 정부·공공기관과 무관한 개인 운영 정보 제공 사이트입니다.</span>
+      <span>기준: 지방세법 · 농어촌특별세법 · 소득세법 제104조 · 공인중개사법 시행규칙 별표 1 (2026년 현행)</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

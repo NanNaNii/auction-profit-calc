@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>대구·수도권 3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션 (2026) | 경매 수익 계산기</title>
+<meta name="description" content="감정가 3억 8,000만 원·3억 원 낙찰 아파트를 기준으로 낙찰가율 70~95%, LTV 0~70%, 보유기간 6~24개월, 대구·수도권 부대비용 가정에 따른 실투자금·세전 순수익·ROI·손익분기 매도가를 계산기 엔진으로 시뮬레이션했습니다.">
+<meta name="author" content="경매 수익 계산기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0e2440">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Google AdSense 사이트 소유 확인 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9350184726205705" crossorigin="anonymous"></script>
+
+<link rel="canonical" href="https://nannanii.github.io/auction-profit-calc/guides/apartment-300m-sim.html">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="경매 수익 계산기">
+<meta property="og:title" content="대구·수도권 3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션">
+<meta property="og:description" content="낙찰가율·LTV·보유기간·부대비용을 바꿔 3억 아파트 경매의 세전 순수익과 ROI를 비교했습니다.">
+<meta property="og:url" content="https://nannanii.github.io/auction-profit-calc/guides/apartment-300m-sim.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="대구·수도권 3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션">
+<meta name="twitter:description" content="낙찰가율·LTV·보유기간·부대비용을 바꿔 3억 아파트 경매의 세전 순수익과 ROI를 비교했습니다.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2f57'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EA%B2%BD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "대구·수도권 3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션",
+      "description": "낙찰가율·LTV·보유기간·부대비용을 바꿔 3억 아파트 경매의 세전 순수익과 ROI를 비교했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "mainEntityOfPage": "https://nannanii.github.io/auction-profit-calc/guides/apartment-300m-sim.html",
+      "author": {
+        "@type": "Organization",
+        "name": "경매 수익 계산기",
+        "url": "https://nannanii.github.io/auction-profit-calc/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "경매 수익 계산기",
+        "url": "https://nannanii.github.io/auction-profit-calc/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "nannanii.github.io 계산기",
+        "url": "https://nannanii.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "계산기 포털",
+          "item": "https://nannanii.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "경매 수익 계산기",
+          "item": "https://nannanii.github.io/auction-profit-calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션",
+          "item": "https://nannanii.github.io/auction-profit-calc/guides/apartment-300m-sim.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "감정가 3억 8,000만 원 아파트를 3억 원에 낙찰받으면 수익이 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "예상 매도가를 3억 5,500만 원으로 두면 취득세 3,900,000원, 대출이자 9,000,000원, 명도·수리·등기 29,500,000원, 중개수수료 1,420,000원을 포함한 총비용이 343,820,000원입니다. 세전 순수익은 11,180,000원, 실투자금 153,400,000원 대비 ROI 7.29%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "낙찰가율이 몇 %를 넘으면 손해인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "위 조건(예상 매도가 3억 5,500만 원, LTV 60%, 연 5%, 12개월, 부대비용 2,950만 원)에서는 낙찰가가 약 310,719,097원, 감정가 대비 낙찰가율 약 81.8%를 넘으면 세전 손실로 돌아섭니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "대출 LTV를 높이면 수익률이 좋아지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "80㎡ 조건에서는 LTV를 60%에서 70%로 올리면 이자가 1,500,000원 늘어 세전 순수익은 11,180,000원에서 9,680,000원으로 줄지만, 실투자금이 153,400,000원에서 123,400,000원으로 더 많이 줄어 ROI는 7.29%에서 7.84%로 오릅니다. 대신 손실 위험과 이자 부담도 함께 커집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산 결과에 양도소득세도 들어 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 이 계산기의 순수익·ROI·손익분기 매도가는 모두 양도소득세와 법인세를 차감하기 전(세전) 기준입니다. 보유기간 1년 미만 주택은 양도소득세율 70%, 1~2년 60%가 적용되므로 실제 손에 남는 금액은 그만큼 줄어듭니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* ── 심화 가이드 전용 ───────────────────────────── */
+  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 0; font-size: .82rem; color: var(--muted); }
+  .breadcrumb a { color: var(--muted); }
+  .breadcrumb a:hover { color: var(--brand); }
+  .breadcrumb span { color: #b4c3d6; }
+  .breadcrumb strong { color: var(--ink-2); font-weight: 700; }
+  .guide-hero { padding: 16px 0 4px; }
+  .guide-hero h1 { font-size: clamp(1.5rem, 4.2vw, 2.2rem); font-weight: 800; letter-spacing: -.035em; }
+  .guide-hero .lead { max-width: 74ch; }
+  .guide-article { margin-top: 18px; }
+  .guide-article h2 { scroll-margin-top: 14px; }
+  .guide-article h2 .no { display: inline-flex; align-items: center; justify-content: center; width: 1.55em; height: 1.55em; margin-right: 8px; border-radius: 8px; background: var(--brand-soft); color: var(--brand-dark); font-size: .72em; font-weight: 800; vertical-align: 2px; }
+  .key-figures { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 16px 0 4px; }
+  .key-figures > div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+  .key-figures span { display: block; font-size: .76rem; font-weight: 600; color: var(--muted); }
+  .key-figures strong { display: block; margin-top: 3px; font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .key-figures small { display: block; margin-top: 2px; font-size: .74rem; color: var(--muted); }
+  .cta-box { margin: 24px 0 0; padding: 20px 22px; border-radius: 16px; background: linear-gradient(150deg, #10305a 0%, #1a4a8c 60%, #1b56a8 100%); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .cta-box strong { display: block; font-size: 1.04rem; font-weight: 800; color: #fff; }
+  .cta-box span { display: block; margin-top: 4px; font-size: .86rem; color: #d6e3f7; }
+  .cta-box a { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: #fff; color: var(--brand-dark); font-weight: 800; font-size: .92rem; text-decoration: none; }
+  .cta-box a:hover { transform: translateY(-1px); }
+  .series-links { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); margin-top: 16px; margin-bottom: 8px; }
+  @media (min-width: 720px) { .series-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .series-links a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; color: var(--ink); box-shadow: var(--shadow); text-decoration: none; transition: transform .14s, border-color .15s; }
+  .series-links a:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .series-links strong { display: block; font-size: .95rem; font-weight: 800; }
+  .series-links span { display: block; margin-top: 4px; font-size: .8rem; color: var(--muted); }
+  .data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
+  .data-table td.strong { font-weight: 800; color: var(--ink); }
+  .data-table td.pos { color: var(--teal); font-weight: 800; }
+  .data-table td.neg { color: var(--red); font-weight: 800; }
+  .check-list { list-style: none; padding-left: 0; margin-top: 10px; }
+  .check-list li { position: relative; padding-left: 24px; margin-top: 8px; }
+  .check-list li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 6px; border-left: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(-45deg); }
+  .article .note { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 560px) { .cta-box { padding: 18px; } .cta-box a { width: 100%; justify-content: center; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">경</span>
+      <span class="brand-name">경매 수익 계산기<small>2026 경매 순수익·취득세·대출이자 · 무료</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html#calc">순수익 계산</a>
+      <a href="../index.html#structure">비용 구조</a>
+      <a href="../index.html#guide">계산 원리</a>
+      <a href="../index.html#faq">자주 묻는 질문</a>
+      <a href="../about.html">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="https://nannanii.github.io/">계산기 포털</a><span aria-hidden="true">›</span>
+      <a href="../index.html">경매 수익 계산기</a><span aria-hidden="true">›</span>
+      <strong>3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션</strong>
+    </nav>
+
+    <section class="hero guide-hero">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2026년 현행 세율 · 3억 아파트 경매 시뮬레이션</p>
+      <h1>대구·수도권 3억 아파트 경매 실투자금·낙찰가율별 손익 시뮬레이션</h1>
+      <p class="lead">감정가 3억 8,000만 원·낙찰가 3억 원 아파트를 기준으로 낙찰가율, LTV, 보유기간, 부대비용 가정이 바뀔 때 실투자금과 세전 순수익, ROI가 어떻게 달라지는지 계산했습니다.</p>
+      <div class="hero-meta">
+        <span class="chip"><strong>기준</strong> 감정가 3.8억 · 낙찰가 3억 · 매도가 3.55억</span>
+        <span class="chip"><strong>취득세</strong> 1.3% (85㎡ 초과)</span>
+        <span class="chip"><strong>LTV</strong> 60% · 연 5% · 12개월</span>
+        <span class="chip"><strong>손익분기 낙찰가율</strong> 약 81.8%</span>
+      </div>
+    </section>
+
+    <article class="article guide-article">
+      <h2>시뮬레이션 조건 — 대구 아파트 3억 원 샘플</h2>
+      <p>
+        이 가이드는 경매 수익 계산기의 <strong>대구 아파트 3억 원 샘플</strong>을 기준으로, 낙찰가율·대출 비율(LTV)·
+        보유기간·부대비용이 바뀔 때 세전 순수익과 ROI가 어떻게 달라지는지 계산한 것입니다. 모든 숫자는
+        계산기의 경매 수익 엔진(취득세, 경락잔금대출 이자, 매도 중개수수료 상한요율, 손익분기 매도가)을 그대로
+        실행해 산출했습니다.
+      </p>
+      <div class="key-figures">
+        <div><span>기준 낙찰가</span><strong>3억 원</strong><small>감정가 3억 8,000만 · 낙찰가율 78.9%</small></div>
+        <div><span>예상 매도가</span><strong>3억 5,500만 원</strong><small>계산기 샘플 가정</small></div>
+        <div><span>필요 실투자금</span><strong>153,400,000원</strong><small>LTV 60% · 취득세·부대비용 포함</small></div>
+        <div><span>예상 세전 순수익</span><strong>11,180,000원</strong><small>ROI 7.29% · 연환산 7.29%</small></div>
+      </div>
+      <ul>
+        <li><strong>물건·세율</strong> — 무주택·1주택(비조정지역 2주택 포함) 주택, 전용면적 85㎡ 초과(농어촌특별세 포함), 낙찰가 3억 원(6억 원 이하여서 취득세율 1%).</li>
+        <li><strong>대출</strong> — 경락잔금대출 낙찰가의 60%(180,000,000원), 연 5%, 보유 12개월 동안 원금 유지·단리 이자.</li>
+        <li><strong>부대비용</strong> — 명도·이사 5,000,000원, 수리·인테리어 18,000,000원, 법무·등기 6,500,000원(합계 29,500,000원).</li>
+        <li><strong>매도</strong> — 예상 매도가 355,000,000원, 중개수수료는 상한요율 자동(2억~9억 미만 0.4%). 부가가치세는 별도입니다.</li>
+        <li><strong>세전 기준</strong> — 양도소득세·법인세는 포함하지 않았습니다.</li>
+      </ul>
+      <p>
+        취득세율은 지방세법상 지역(대구·수도권) 자체로 달라지지 않습니다. 다만 조정대상지역 지정 여부와
+        보유 주택 수에 따라 8%·12% 중과 여부가 달라지고, 명도·수리·등기 같은 부대비용은 물건과 현장에 따라
+        크게 달라집니다. 그래서 아래에서는 낙찰가율·LTV·보유기간과 함께 부대비용 가정도 나눠 보았습니다.
+      </p>
+
+      <h2>① 기준 시나리오 — 3억 원 낙찰의 비용 구조</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>대구 아파트 3억 원 샘플 상세 (2026년 현행 취득세율·중개보수 상한요율, 단위: 원)</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">금액</th><th scope="col">계산 근거</th></tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row">낙찰가 (낙찰가율 78.9%)</th><td class="num">300,000,000</td><td>감정가 380,000,000원의 78.9%</td></tr>
+          <tr><th scope="row">취득세 합계 (1.3%)</th><td class="num">3,900,000</td><td>취득세 3,000,000 + 지방교육세 300,000 + 농어촌특별세 600,000 (전용 85㎡ 초과)</td></tr>
+          <tr><th scope="row">경락잔금대출</th><td class="num">180,000,000</td><td>낙찰가 × LTV 60%</td></tr>
+          <tr><th scope="row">대출이자</th><td class="num">9,000,000</td><td>180,000,000 × 연 5% × 12개월 ÷ 12</td></tr>
+          <tr><th scope="row">명도·수리·등기</th><td class="num">29,500,000</td><td>명도·이사 5,000,000 + 수리 18,000,000 + 법무·등기 6,500,000</td></tr>
+          <tr><th scope="row">매도 중개수수료</th><td class="num">1,420,000</td><td>예상 매도가 355,000,000 × 상한요율 0.4% (부가세 별도)</td></tr>
+          <tr class="total"><th scope="row">총비용 합계</th><td class="num">343,820,000</td><td>낙찰가 + 취득세 + 대출이자 + 부대비용 + 중개수수료</td></tr>
+          <tr class="total"><th scope="row">필요 실투자금</th><td class="num">153,400,000</td><td>낙찰가 − 대출 + 취득세 + 초기 부대비용</td></tr>
+          <tr class="total"><th scope="row">예상 세전 순수익</th><td class="num">11,180,000</td><td>예상 매도가 355,000,000 − 총비용 343,820,000</td></tr>
+          <tr><th scope="row">ROI / 연환산 수익률</th><td class="num">7.29% / 연 7.29%</td><td>세전 순수익 ÷ 필요 실투자금 × 100 (보유 12개월)</td></tr>
+          <tr><th scope="row">손익분기 매도가</th><td class="num">343,775,100</td><td>중개수수료 연동까지 반영한 세전 손익분기 매도가</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        눈에 띄는 숫자는 <strong>대출이자 9,000,000원</strong>과 <strong>부대비용 29,500,000원</strong>입니다.
+        낙찰가 3억 원에 취득세 390만 원을 더한 것보다 부대비용이 훨씬 큽니다. 즉 경매 수익은 낙찰가만이 아니라
+        명도·수리·등기 비용을 얼마나 정확히 예상하느냐에 크게 좌우됩니다.
+      </p>
+
+      <h2>② 낙찰가율별 손익 시뮬레이션</h2>
+      <p>
+        감정가 3억 8,000만 원과 예상 매도가 3억 5,500만 원, 부대비용 2,950만 원, LTV 60%, 연 5%, 12개월은
+        그대로 두고 낙찰가(감정가의 70~95%)만 바꿔 계산했습니다. 취득세는 낙찰가의 1.3%(85㎡ 초과)입니다.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>낙찰가율별 실투자금·세전 순수익·ROI (예상 매도가 355,000,000원 고정, 단위: 원)</caption>
+          <thead>
+            <tr>
+              <th scope="col">낙찰가율</th>
+              <th scope="col">낙찰가</th>
+              <th scope="col">취득세 (1.3%)</th>
+              <th scope="col">총비용</th>
+              <th scope="col">실투자금</th>
+              <th scope="col">세전 순수익</th>
+              <th scope="col">ROI (연환산)</th>
+              <th scope="col">손익분기 매도가</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row">70.0%</th>
+            <td class="num">266,000,000</td>
+            <td class="num">3,458,000</td>
+            <td class="num">308,358,000</td>
+            <td class="num">139,358,000</td>
+            <td class="num pos">46,642,000</td>
+            <td class="num pos">33.47%</td>
+            <td class="num">308,170,682</td>
+          </tr>
+          <tr>
+            <th scope="row">75.0%</th>
+            <td class="num">285,000,000</td>
+            <td class="num">3,705,000</td>
+            <td class="num">328,175,000</td>
+            <td class="num">147,205,000</td>
+            <td class="num pos">26,825,000</td>
+            <td class="num pos">18.22%</td>
+            <td class="num">328,067,269</td>
+          </tr>
+          <tr class="total">
+            <th scope="row">78.9% (샘플)</th>
+            <td class="num">300,000,000</td>
+            <td class="num">3,900,000</td>
+            <td class="num">343,820,000</td>
+            <td class="num">153,400,000</td>
+            <td class="num strong">11,180,000</td>
+            <td class="num">7.29%</td>
+            <td class="num">343,775,100</td>
+          </tr>
+          <tr>
+            <th scope="row">80.0%</th>
+            <td class="num">304,000,000</td>
+            <td class="num">3,952,000</td>
+            <td class="num">347,992,000</td>
+            <td class="num">155,052,000</td>
+            <td class="num pos">7,008,000</td>
+            <td class="num pos">4.52%</td>
+            <td class="num">347,963,855</td>
+          </tr>
+          <tr>
+            <th scope="row">85.0%</th>
+            <td class="num">323,000,000</td>
+            <td class="num">4,199,000</td>
+            <td class="num">367,809,000</td>
+            <td class="num">162,899,000</td>
+            <td class="num neg">-12,809,000</td>
+            <td class="num neg">-7.86%</td>
+            <td class="num">367,860,441</td>
+          </tr>
+          <tr>
+            <th scope="row">90.0%</th>
+            <td class="num">342,000,000</td>
+            <td class="num">4,446,000</td>
+            <td class="num">387,626,000</td>
+            <td class="num">170,746,000</td>
+            <td class="num neg">-32,626,000</td>
+            <td class="num neg">-19.11%</td>
+            <td class="num">387,757,028</td>
+          </tr>
+          <tr>
+            <th scope="row">95.0%</th>
+            <td class="num">361,000,000</td>
+            <td class="num">4,693,000</td>
+            <td class="num">407,443,000</td>
+            <td class="num">178,593,000</td>
+            <td class="num neg">-52,443,000</td>
+            <td class="num neg">-29.36%</td>
+            <td class="num">407,653,614</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        같은 아파트라도 낙찰가율 70%에서는 세전 순수익이 46,642,000원(ROI 33.47%)이지만, 80%에서는
+        7,008,000원(4.52%)으로 줄고, 85%부터는 손실(-12,809,000원, ROI -7.86%)로 돌아섭니다. 이 조건에서
+        손익분기 낙찰가율은 <strong>약 81.8%</strong>(낙찰가 약 310,719,097원)입니다. 감정가의 80%를 넘기는
+        순간 수익 여지가 급격히 줄어든다는 점을 기억하세요.
+      </p>
+
+      <h2>③ LTV별 — 대출을 늘리면 수익률이 오르나</h2>
+      <p>
+        낙찰가 3억 원·예상 매도가 3억 5,500만 원 조건에서 LTV만 0%(무대출), 50%, 60%, 70%로 바꿨습니다.
+        대출금리는 연 5%, 보유기간은 12개월입니다.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>LTV별 대출금액·이자·실투자금·ROI (낙찰가 300,000,000원, 매도가 355,000,000원, 단위: 원)</caption>
+          <thead>
+            <tr><th scope="col">LTV</th><th scope="col">대출금액</th><th scope="col">대출이자</th><th scope="col">실투자금</th><th scope="col">세전 순수익</th><th scope="col">ROI</th><th scope="col">연환산</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row">50%</th>
+            <td class="num">150,000,000</td>
+            <td class="num">7,500,000</td>
+            <td class="num">183,400,000</td>
+            <td class="num strong">12,680,000</td>
+            <td class="num">6.91%</td>
+            <td class="num">연 6.91%</td>
+          </tr>
+          <tr>
+            <th scope="row">60%</th>
+            <td class="num">180,000,000</td>
+            <td class="num">9,000,000</td>
+            <td class="num">153,400,000</td>
+            <td class="num strong">11,180,000</td>
+            <td class="num">7.29%</td>
+            <td class="num">연 7.29%</td>
+          </tr>
+          <tr>
+            <th scope="row">70%</th>
+            <td class="num">210,000,000</td>
+            <td class="num">10,500,000</td>
+            <td class="num">123,400,000</td>
+            <td class="num strong">9,680,000</td>
+            <td class="num">7.84%</td>
+            <td class="num">연 7.84%</td>
+          </tr>
+          <tr>
+            <th scope="row">0% (무대출)</th>
+            <td class="num">0</td>
+            <td class="num">0</td>
+            <td class="num">333,400,000</td>
+            <td class="num strong">20,180,000</td>
+            <td class="num">6.05%</td>
+            <td class="num">연 6.05%</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        LTV를 60%에서 70%로 올리면 대출이자가 1,500,000원 늘어 세전 순수익은 11,180,000원에서 9,680,000원으로
+        줄어듭니다. 그런데 실투자금이 153,400,000원에서 123,400,000원으로 3,000만 원 줄어들기 때문에 ROI는
+        7.29%에서 7.84%로 오릅니다. 이 계산기는 대출 원금을 보유기간 동안 그대로 두고 매도 시 일시상환한다고
+        가정하므로, 금리 부담과 손실 민감도가 함께 커진다는 점도 같이 봐야 합니다.
+      </p>
+
+      <h2>④ 보유기간별 — 이자만 늘고 수익은 줄어듭니다</h2>
+      <p>
+        LTV 60%(대출 180,000,000원), 연 5% 조건에서 보유기간을 6개월·12개월·18개월·24개월로 바꿨습니다.
+        보유기간 동안 원금은 갚지 않는다고 가정합니다.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>보유기간별 대출이자·세전 순수익·ROI (낙찰가 300,000,000원, 매도가 355,000,000원, 단위: 원)</caption>
+          <thead>
+            <tr><th scope="col">보유기간</th><th scope="col">대출이자</th><th scope="col">총비용</th><th scope="col">세전 순수익</th><th scope="col">ROI</th><th scope="col">연환산 수익률</th><th scope="col">손익분기 매도가</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row">6개월</th>
+            <td class="num">4,500,000</td>
+            <td class="num">339,320,000</td>
+            <td class="num strong">15,680,000</td>
+            <td class="num">10.22%</td>
+            <td class="num">연 20.44%</td>
+            <td class="num">339,257,028</td>
+          </tr>
+          <tr class="total">
+            <th scope="row">12개월</th>
+            <td class="num">9,000,000</td>
+            <td class="num">343,820,000</td>
+            <td class="num strong">11,180,000</td>
+            <td class="num">7.29%</td>
+            <td class="num">연 7.29%</td>
+            <td class="num">343,775,100</td>
+          </tr>
+          <tr>
+            <th scope="row">18개월</th>
+            <td class="num">13,500,000</td>
+            <td class="num">348,320,000</td>
+            <td class="num strong">6,680,000</td>
+            <td class="num">4.35%</td>
+            <td class="num">연 2.90%</td>
+            <td class="num">348,293,172</td>
+          </tr>
+          <tr>
+            <th scope="row">24개월</th>
+            <td class="num">18,000,000</td>
+            <td class="num">352,820,000</td>
+            <td class="num strong">2,180,000</td>
+            <td class="num">1.42%</td>
+            <td class="num">연 0.71%</td>
+            <td class="num">352,811,244</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        6개월에 팔면 세전 순수익 15,680,000원(ROI 10.22%, 연환산 20.44%)이지만, 12개월이면 11,180,000원(7.29%),
+        18개월이면 6,680,000원(4.35%, 연환산 2.90%), 24개월이면 2,180,000원(1.42%, 연환산 0.71%)까지
+        떨어집니다. 보유가 길어질수록 매달 이자 750,000원(180,000,000 × 5% ÷ 12)이 순수익을 갉아먹습니다.
+        경매 수익은 '얼마에 낙찰받느냐'만큼 '얼마나 빨리 매도하느냐'도 중요합니다.
+      </p>
+
+      <h2>⑤ 대구·수도권 부대비용 가정 비교</h2>
+      <p>
+        낙찰가 3억·매도가 3억 5,500만 원 등 나머지 조건은 같게 두고, 명도·수리·등기 비용만 현장별 가정으로
+        바꿔 보았습니다. 아래 수도권·대구 저비용 수치는 <strong>계산기 샘플과 비교를 위한 가정</strong>이며 실제
+        시세나 견적이 아닙니다.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>부대비용 가정별 실투자금·세전 순수익·ROI (단위: 원)</caption>
+          <thead>
+            <tr>
+              <th scope="col">가정</th>
+              <th scope="col">명도·이사</th>
+              <th scope="col">수리</th>
+              <th scope="col">법무·등기</th>
+              <th scope="col">실투자금</th>
+              <th scope="col">세전 순수익</th>
+              <th scope="col">ROI</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row">대구 (계산기 샘플 비용)</th>
+            <td class="num">5,000,000</td><td class="num">18,000,000</td><td class="num">6,500,000</td>
+            <td class="num">153,400,000</td>
+            <td class="num strong">11,180,000</td>
+            <td class="num">7.29%</td>
+          </tr>
+          <tr>
+            <th scope="row">수도권 가정 (명도·수리·등기 상향)</th>
+            <td class="num">8,000,000</td><td class="num">22,000,000</td><td class="num">8,000,000</td>
+            <td class="num">161,900,000</td>
+            <td class="num neg">2,680,000</td>
+            <td class="num">1.66%</td>
+          </tr>
+          <tr>
+            <th scope="row">대구 저비용 가정 (명도·수리·등기 하향)</th>
+            <td class="num">4,000,000</td><td class="num">12,000,000</td><td class="num">5,000,000</td>
+            <td class="num">144,900,000</td>
+            <td class="num pos">19,680,000</td>
+            <td class="num">13.58%</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        부대비용이 2,950만 원에서 3,800만 원으로 850만 원 늘면 세전 순수익은 11,180,000원에서 2,680,000원으로
+        줄고 ROI는 7.29%에서 1.66%로 떨어집니다. 반대로 저비용(2,100만 원)이면 순수익 19,680,000원,
+        ROI 13.58%까지 올라갑니다. 수도권처럼 명도가 어렵거나 수리 범위가 큰 물건은 그만큼 낙찰가를 낮춰야
+        같은 수익률이 나온다는 뜻입니다.
+      </p>
+
+      <h2>⑥ 조정대상지역 2주택으로 취득세 8% 중과되면</h2>
+      <p>
+        같은 낙찰가 3억 원·전용 85㎡ 초과인데, 조정대상지역 2주택(또는 비조정지역 3주택)으로 취득세 8% 중과
+        대상이 되면 취득세 합계는 9.0%(27,000,000원)로 뛰어오릅니다.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>취득세 1.3% vs 8% 중과(9.0%) 비교 — 같은 3억 원 낙찰·3억 5,500만 원 매도 (단위: 원)</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">무주택·1주택 (1.3%)</th><th scope="col">조정지역 2주택 (9.0%)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">취득세 합계</th><td class="num">3,900,000</td><td class="num">27,000,000</td></tr>
+            <tr><th scope="row">총비용</th><td class="num">343,820,000</td><td class="num">366,920,000</td></tr>
+            <tr><th scope="row">필요 실투자금</th><td class="num">153,400,000</td><td class="num">176,500,000</td></tr>
+            <tr class="total"><th scope="row">예상 세전 순수익</th><td class="num">11,180,000</td><td class="num neg">-11,920,000</td></tr>
+            <tr><th scope="row">ROI</th><td class="num">7.29%</td><td class="num neg">-6.75%</td></tr>
+            <tr><th scope="row">손익분기 매도가</th><td class="num">343,775,100</td><td class="num">366,967,871</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        취득세만 390만 원에서 2,700만 원으로 2,310만 원 늘어나면서, 원래 1,118만 원 흑자였던 거래가 1,192만 원
+        적자로 바뀝니다. 경매 전에 본인의 주택 수와 취득 시점의 조정대상지역 지정 여부를 반드시 확인해야 하는
+        이유입니다.
+      </p>
+
+      <h2>이 시뮬레이션을 읽을 때 주의할 점</h2>
+      <ul>
+        <li><strong>세전 기준</strong> — 양도소득세·법인세를 차감하지 않았습니다. 주택을 1년 미만 보유하고 팔면 양도소득세율 70%(지방소득세 포함 실효세율 최대 77%), 1~2년은 60%가 적용됩니다.</li>
+        <li><strong>대출 가정</strong> — 보유기간 동안 원금을 갚지 않고 매도 시 일시상환한다고 가정했습니다. 중도상환수수료·인지세·근저당 설정비는 포함하지 않았습니다.</li>
+        <li><strong>중개수수료</strong> — 상한요율을 그대로 적용했고 부가가치세는 별도입니다. 실제로는 상한보다 낮게 협의하는 경우가 많습니다.</li>
+        <li><strong>부대비용 변동</strong> — 명도 기간과 비용, 수리 범위, 체납 관리비·공과금 등은 현장 조사로 확인해야 합니다.</li>
+        <li><strong>조정대상지역</strong> — 지정 현황은 수시로 바뀌므로 취득 시점 기준으로 확인하세요.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details open>
+          <summary>감정가 3억 8,000만 원 아파트를 3억 원에 낙찰받으면 수익이 얼마인가요?</summary>
+          <div class="answer"><p>예상 매도가를 3억 5,500만 원으로 두면 취득세 3,900,000원, 대출이자 9,000,000원, 명도·수리·등기 29,500,000원, 중개수수료 1,420,000원을 포함한 총비용이 343,820,000원입니다. 세전 순수익은 11,180,000원, 실투자금 153,400,000원 대비 ROI 7.29%입니다.</p></div>
+        </details>
+        <details>
+          <summary>낙찰가율이 몇 %를 넘으면 손해인가요?</summary>
+          <div class="answer"><p>위 조건(예상 매도가 3억 5,500만 원, LTV 60%, 연 5%, 12개월, 부대비용 2,950만 원)에서는 낙찰가가 약 310,719,097원, 감정가 대비 낙찰가율 약 81.8%를 넘으면 세전 손실로 돌아섭니다.</p></div>
+        </details>
+        <details>
+          <summary>대출 LTV를 높이면 수익률이 좋아지나요?</summary>
+          <div class="answer"><p>위 조건에서는 LTV를 60%에서 70%로 올리면 이자가 1,500,000원 늘어 세전 순수익은 11,180,000원에서 9,680,000원으로 줄지만, 실투자금이 153,400,000원에서 123,400,000원으로 더 많이 줄어 ROI는 7.29%에서 7.84%로 오릅니다. 대신 손실 위험과 이자 부담도 함께 커집니다.</p></div>
+        </details>
+        <details>
+          <summary>이 계산 결과에 양도소득세도 들어 있나요?</summary>
+          <div class="answer"><p>아닙니다. 이 계산기의 순수익·ROI·손익분기 매도가는 모두 양도소득세와 법인세를 차감하기 전(세전) 기준입니다. 보유기간 1년 미만 주택은 양도소득세율 70%, 1~2년 60%가 적용되므로 실제 손에 남는 금액은 그만큼 줄어듭니다.</p></div>
+        </details>
+      </div>
+      <p class="callout">
+        <span class="ico" aria-hidden="true">※</span>
+        <span>이 가이드의 모든 금액은 2026년 현행 지방세법·소득세법·공인중개사법 시행규칙과 계산기 공식을 가정 조건에 적용한
+          <strong>모의 계산 결과</strong>입니다. 실제 세액·대출이자·매도가·명도 비용은 물건과 시점에 따라 달라지므로,
+          실제 투자 전 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>와
+          <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 홈택스</a>·세무서에서 확인하세요.</span>
+      </p>
+    </article>
+
+    <aside class="cta-box" aria-label="계산기 바로가기">
+      <div>
+        <strong>내 경매 물건 조건으로 순수익·ROI 계산하기</strong>
+        <span>감정가·낙찰가·예상 매도가·주택 수·면적·대출 조건을 넣으면 취득세부터 손익분기 매도가까지 계산합니다.</span>
+      </div>
+      <a href="../index.html#calc">경매 순수익 계산기 <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <nav class="series-links" aria-label="이어서 볼 가이드">
+      <a href="acquisition-tax-guide-2026.html">
+        <strong>2026 부동산 경매 취득세 중과·예외 정리</strong>
+        <span>무주택 1~3%·중과 8%·12%·비주거 4.6%와 농특세</span>
+      </a>
+      <a href="https://nannanii.github.io/">
+        <strong>계산기 4종 통합 포털</strong>
+        <span>공무원·연말정산·청년적금·경매 계산기와 가이드 8편</span>
+      </a>
+      <a href="https://nannanii.github.io/gongmuwon-calc/">
+        <strong>2026 공무원 봉급·실수령액 계산기</strong>
+        <span>2026년 봉급표로 이번 달 통장에 들어올 금액</span>
+      </a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">경</span>
+          <span class="brand-name">경매 수익 계산기<small>2026 경매 순수익·취득세·대출이자 · 무료</small></span>
+        </a>
+        <p>
+          2026년 현행 지방세법·소득세법·공인중개사법 시행규칙을 바탕으로 경매 취득세, 경락잔금대출 이자, 부대비용, 매도 중개수수료를 반영한 세전 순수익과 수익률을 계산합니다. 모든 계산은 사용자의 브라우저에서만 이루어지며 입력값이 서버로 전송되지 않습니다.
+        </p>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">사이트 소개·면책공고</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="mailto:gongmuwon.calc.help@gmail.com">gongmuwon.calc.help@gmail.com</a></li>
+          <li><a href="https://nannanii.github.io/">계산기 4종 통합 포털</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>심화 가이드</h4>
+        <ul>
+          <li><a href="acquisition-tax-guide-2026.html">2026 부동산 경매 취득세 중과·예외 정리</a></li>
+          <li><a href="https://nannanii.github.io/">계산기 4종 통합 포털</a></li>
+          <li><a href="https://nannanii.github.io/">전체 가이드 8편 보기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 경매 수익 계산기. 본 사이트는 정부·공공기관과 무관한 개인 운영 정보 제공 사이트입니다.</span>
+      <span>기준: 지방세법 · 농어촌특별세법 · 소득세법 제104조 · 공인중개사법 시행규칙 별표 1 (2026년 현행)</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
